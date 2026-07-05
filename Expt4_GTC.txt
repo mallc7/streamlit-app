@@ -1,0 +1,849 @@
+--- PAGE 1 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   Experiment  No:  4                                                                                            Date:  19  /  2  /  26  
+Aim:  To  determine  and  construct  a  graph  corresponding  to  a  given  degree  sequence  and  
+verify
+ 
+whether
+ 
+the
+ 
+sequence
+ 
+is
+ 
+graphical.
+ 
+Theory:  The  degree  sequence  of  a  graph  is  a  list  of  the  degrees  of  all  its  vertices,  usually  
+written
+ 
+in
+ 
+non-increasing
+ 
+order.
+ 
+The
+ 
+degree
+ 
+of
+ 
+a
+ 
+vertex
+ 
+is
+ 
+the
+ 
+number
+ 
+of
+ 
+edges
+ 
+incident
+ 
+to
+ 
+it.
+ 
+This
+ 
+sequence
+ 
+provides
+ 
+a
+ 
+compact
+ 
+way
+ 
+to
+ 
+describe
+ 
+how
+ 
+connected
+ 
+each
+ 
+vertex
+ 
+is,
+ 
+without
+ 
+explicitly
+ 
+drawing
+ 
+the
+ 
+graph.
+ 
+However,
+ 
+not
+ 
+every
+ 
+sequence
+ 
+of
+ 
+integers
+ 
+can
+ 
+represent
+ 
+a
+ 
+valid
+ 
+graph.
+ 
+A
+ 
+sequence
+ 
+is
+ 
+called
+ 
+graphical
+ 
+if
+ 
+there
+ 
+exists
+ 
+at
+ 
+least
+ 
+one
+ 
+simple
+ 
+graph
+ 
+whose
+ 
+vertex
+ 
+degrees
+ 
+match
+ 
+exactly
+ 
+with
+ 
+that
+ 
+sequence
+ 
+ 
+Before  constructing  a  graph  from  a  degree  sequence,  it  is  important  to  verify  whether  the  
+sequence
+ 
+is
+ 
+graphical.
+ 
+Certain
+ 
+conditions
+ 
+must
+ 
+be
+ 
+satisfied,
+ 
+such
+ 
+as
+ 
+the
+ 
+sum
+ 
+of
+ 
+all
+ 
+degrees
+ 
+being
+ 
+even
+ 
+(because
+ 
+each
+ 
+edge
+ 
+contributes
+ 
+to
+ 
+the
+ 
+degree
+ 
+of
+ 
+two
+ 
+vertices).
+ 
+Additionally,
+ 
+the
+ 
+degrees
+ 
+must
+ 
+be
+ 
+non-negative
+ 
+and
+ 
+follow
+ 
+logical
+ 
+constraints.
+ 
+Even
+ 
+if
+ 
+these
+ 
+basic
+ 
+conditions
+ 
+are
+ 
+satisfied,
+ 
+the
+ 
+sequence
+ 
+may
+ 
+still
+ 
+not
+ 
+correspond
+ 
+to
+ 
+a
+ 
+valid
+ 
+graph,
+ 
+which
+ 
+is
+ 
+why
+ 
+more
+ 
+systematic
+ 
+methods
+ 
+like
+ 
+the
+ 
+Havel–Hakimi
+ 
+algorithm
+ 
+are
+ 
+used
+ 
+for
+ 
+verification.
+ 
+ 
+The  Havel–Hakimi  algorithm  is  a  step-by-step  procedure  used  to  determine  whether  a  given  
+degree
+ 
+sequence
+ 
+is
+ 
+graphical.
+ 
+The
+ 
+algorithm
+ 
+works
+ 
+by
+ 
+repeatedly
+ 
+reducing
+ 
+the
+ 
+sequence
+ 
+while
+ 
+preserving
+ 
+its
+ 
+graphical
+ 
+property.
+ 
+First,
+ 
+the
+ 
+sequence
+ 
+is
+ 
+sorted
+ 
+in
+ 
+descending
+ 
+order.
+ 
+Then
+ 
+the
+ 
+largest
+ 
+degree
+ 
+is
+ 
+removed,
+ 
+and
+ 
+that
+ 
+number
+ 
+is
+ 
+subtracted
+ 
+from
+ 
+the
+ 
+next
+ 
+highest
+ 
+degrees.
+ 
+This
+ 
+process
+ 
+is
+ 
+repeated
+ 
+until
+ 
+either
+ 
+all
+ 
+degrees
+ 
+become
+ 
+zero
+ 
+(which
+ 
+means
+ 
+the
+ 
+sequence
+ 
+is
+ 
+graphical)
+ 
+or
+ 
+a
+ 
+negative
+ 
+degree
+ 
+appears
+ 
+(which
+ 
+means
+ 
+it
+ 
+is
+ 
+not
+ 
+graphical).
+ 
+ 
+This  algorithm  not  only  verifies  whether  a  sequence  is  graphical  but  also  provides  a  
+constructive
+ 
+way
+ 
+to
+ 
+build
+ 
+a
+ 
+graph
+ 
+that
+ 
+satisfies
+ 
+the
+ 
+degree
+ 
+sequence.
+ 
+In
+ 
+the
+ 
+program,
+ 
+the
+ 
+user
+ 
+inputs
+ 
+a
+ 
+degree
+ 
+sequence
+ 
+as
+ 
+a
+ 
+list
+ 
+of
+ 
+integers.
+ 
+The
+ 
+NetworkX
+ 
+library
+ 
+is
+ 
+then
+ 
+used
+ 
+to
+ 
+check
+ 
+whether
+ 
+the
+ 
+sequence
+ 
+is
+ 
+graphical
+ 
+through
+ 
+the
+ 
+function
+ 
+nx.is_graphical(degree_sequence).
+ 
+This
+ 
+function
+ 
+internally
+ 
+applies
+ 
+algorithms
+ 
+like
+ 
+Havel–Hakimi
+ 
+to
+ 
+validate
+ 
+the
+ 
+sequence.
+ 
+If  the  sequence  is  found  to  be  graphical,  the  program  proceeds  to  construct  a  graph  using  
+nx.havel_hakimi_graph(degree_sequence).
+ 
+This
+ 
+function
+ 
+implements
+ 
+the
+ 
+Havel–Hakimi
+ 
+algorithm
+ 
+to
+ 
+actually
+ 
+build
+ 
+a
+ 
+graph
+ 
+whose
+ 
+vertex
+ 
+degrees
+ 
+match
+ 
+the
+ 
+given
+ 
+sequence.
+ 
+The
+ 
+constructed
+ 
+graph
+ 
+is
+ 
+one
+ 
+possible
+ 
+realization
+ 
+of
+ 
+the
+ 
+sequence,
+ 
+though
+ 
+there
+ 
+may
+ 
+be
+ 
+multiple
+ 
+valid
+ 
+graphs
+ 
+for
+ 
+the
+ 
+same
+ 
+sequence.
+ 
+ 
+By  comparing  the  output  degrees  with  the  input  sequence,  we  can  verify  that  the  algorithm  
+has
+ 
+worked
+ 
+correctly.
+ 
+If
+ 
+the
+ 
+sequence
+ 
+is
+ 
+not
+ 
+graphical,
+ 
+the
+ 
+program
+ 
+directly
+ 
+outputs
+ 
+that
+ 
+it
+ 
+is
+ 
+not
+ 
+possible
+ 
+to
+ 
+form
+ 
+a
+ 
+graph,
+ 
+avoiding
+ 
+unnecessary
+ 
+computation
+ 
+or
+ 
+incorrect
+ 
+construction.
+ 
+ 
+ 
+ 
+Malcolm  Alfonso                                24B-CO-032                                     Page  no: 27  
+--- PAGE 2 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   Code:  networkx  
+import  networkx  as  nx  
+import  matplotlib.pyplot  as  plt  
+import  string  
+ 
+def  isEven(lst):  
+    return  sum(lst)  %  2  ==  0  
+def  addEdge(G,  lst):  
+    step  =  1  
+    pos  =  nx.circular_layout(sorted(G.nodes()))  
+    sorted_lst  =  sorted(lst,  key=lambda  item:  item[1],  reverse=True)  
+    while  len(sorted_lst)  !=  0:  
+        sorted_lst  =  sorted(sorted_lst,  key=lambda  item:  item[1],  reverse=True)  
+        print("Current  sequence:")  
+        for  node,  deg  in  sorted_lst:  
+            print(f"{node}:{deg}",  end="  ")  
+        print("\n")  
+        if  sorted_lst[0][1]  >  len(sorted_lst)  -  1:  
+            return  False  
+        node,  degree  =  sorted_lst[0]  
+        for  i  in  range(1,  degree  +  1):  
+            neighbor,  neighbor_degree  =  sorted_lst[i]  
+            G.add_edge(node,  neighbor)  
+            sorted_lst[i]  =  (neighbor,  neighbor_degree  -  1)  
+        sorted_lst[0]  =  (node,  0)  
+        plt.figure(figsize=(5,  5))  
+        nx.draw(G,  pos,  with_labels=True,  node_color='lightblue',  edge_color='gray')  
+        plt.title(f"Step  {step}")  
+        plt.show()  
+Malcolm  Alfonso                                24B-CO-032                                     Page  no: 28  
+--- PAGE 3 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”           step  +=  1  
+        sorted_lst  =  [item  for  item  in  sorted_lst  if  item[1]  >  0]  
+        if  any(deg  <  0  for  _,  deg  in  sorted_lst):  
+            return  False  
+    return  True  
+lst  =  [5,  5,  4,  3,  2,  2,  2,  1]  
+labels  =  list(string.ascii_lowercase[:len(lst)])  
+lst1  =  [(labels[i],  lst[i])  for  i  in  range(len(lst))]  
+G  =  nx.Graph()  
+G.add_nodes_from(labels)  
+if  isEven(lst):  
+    if  addEdge(G,  lst1):  
+        print("The  degree  sequence  is  a  valid  graphical  sequence")  
+    else:  
+        print("The  degree  sequence  is  not  a  graphical  sequence")  
+else:  
+    print("Sum  of  degrees  is  odd  →  Not  graphical")  
+Output:   
+ 
+Malcolm  Alfonso                                24B-CO-032                                     Page  no: 29  
+
+--- PAGE 4 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   
+ 
+ 
+ 
+2)  Without  NetworkX  
+import  networkx  as  nx  
+import  matplotlib.pyplot  as  plt  
+import  string  
+import  math  
+def  isEven(lst):  
+    return  sum(lst)  %  2  ==  0  
+ 
+def  circular_positions(labels):  
+Malcolm  Alfonso                                24B-CO-032                                     Page  no: 30  
+
+--- PAGE 5 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”       n  =  len(labels)  
+    pos  =  {}  
+    for  i,  label  in  enumerate(labels):  
+        angle  =  2  *  math.pi  *  i  /  n  
+        x  =  math.cos(angle)  
+        y  =  math.sin(angle)  
+        pos[label]  =  (x,  y)  
+    return  pos  
+def  draw_graph(G,  pos,  step):  
+    plt.figure(figsize=(5,  5))  
+    for  u,  v  in  G.edges():  
+        x1,  y1  =  pos[u]  
+        x2,  y2  =  pos[v]  
+        plt.plot([x1,  x2],  [y1,  y2])  
+    for  node  in  G.nodes():  
+        x,  y  =  pos[node]  
+        plt.scatter(x,  y)  
+        plt.text(x,  y,  node,  fontsize=12,  ha='center',  va='center')  
+    plt.title(f"Step  {step}")  
+    plt.axis('off')  
+    plt.show()  
+def  addEdge(G,  lst,  pos):  
+    step  =  1  
+    sorted_lst  =  sorted(lst,  key=lambda  item:  item[1],  reverse=True)  
+    while  len(sorted_lst)  !=  0:  
+        sorted_lst  =  sorted(sorted_lst,  key=lambda  item:  item[1],  reverse=True)  
+        print("Current  sequence:")  
+        for  node,  deg  in  sorted_lst:  
+            print(f"{node}:{deg}",  end="  ")  
+Malcolm  Alfonso                                24B-CO-032                                     Page  no: 31  
+--- PAGE 6 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”           print("\n")  
+        if  sorted_lst[0][1]  >  len(sorted_lst)  -  1:  
+            return  False  
+        node,  degree  =  sorted_lst[0]  
+        for  i  in  range(1,  degree  +  1):  
+            neighbor,  neighbor_degree  =  sorted_lst[i]  
+            G.add_edge(node,  neighbor)  
+            sorted_lst[i]  =  (neighbor,  neighbor_degree  -  1)  
+        sorted_lst[0]  =  (node,  0)  
+        draw_graph(G,  pos,  step)  
+        step  +=  1  
+        sorted_lst  =  [item  for  item  in  sorted_lst  if  item[1]  >  0]  
+        if  any(deg  <  0  for  _,  deg  in  sorted_lst):  
+            return  False  
+    return  True  
+lst  =  [5,  5,  4,  3,  2,  2,  2,  1]  
+labels  =  list(string.ascii_lowercase[:len(lst)])  
+lst1  =  [(labels[i],  lst[i])  for  i  in  range(len(lst))]  
+G  =  nx.Graph()  
+G.add_nodes_from(labels)  
+pos  =  circular_positions(labels)  
+if  isEven(lst):  
+    if  addEdge(G,  lst1,  pos):  
+        print("The  degree  sequence  is  a  valid  graphical  sequence")  
+    else:  
+        print("The  degree  sequence  is  not  a  graphical  sequence")  
+else:  
+    print("Sum  of  degrees  is  odd  →  Not  graphical")  
+Output:   
+Malcolm  Alfonso                                24B-CO-032                                     Page  no: 32  
+--- PAGE 7 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   
+ 
+ 
+ 
+Conclusion:  The  python  code  to  implement  determination  and  construction  of  a  graph  
+corresponding
+ 
+to
+ 
+a
+ 
+given
+ 
+degree
+ 
+sequence
+ 
+and
+ 
+to
+ 
+verify
+ 
+whether
+ 
+the
+ 
+sequence
+ 
+is
+ 
+graphical
+ 
+was
+ 
+successfully
+ 
+implemented.
+ 
+Malcolm  Alfonso                                24B-CO-032                                     Page  no: 33  

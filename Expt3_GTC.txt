@@ -1,0 +1,1052 @@
+--- PAGE 1 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   Experiment  No:  3                                                                                           Date:  5/  2  /  26  
+ 
+Aim:  To  implement  generation  of  various  subgraphs  such  as  induced  subgraphs,  spanning  
+subgraphs
+ 
+and
+ 
+edge
+ 
+deleted
+ 
+subgraphs.
+ 
+Theory:   A  graph  H  is  a  subgraph  of  G  if  the  vertex  set  of  H  is  a  subset  of  the  vertex  set  of  G,  
+the
+ 
+edge
+ 
+set
+ 
+of
+ 
+H
+ 
+is
+ 
+a
+ 
+subset
+ 
+of
+ 
+the
+ 
+edge
+ 
+set
+ 
+of
+ 
+G,
+ 
+and
+ 
+the
+ 
+endpoints
+ 
+of
+ 
+edges
+ 
+in
+ 
+H
+ 
+are
+ 
+the
+ 
+same
+ 
+as
+ 
+in
+ 
+G.
+ 
+If
+ 
+H
+ 
+is
+ 
+a
+ 
+subgraph
+ 
+of
+ 
+G
+ 
+but
+ 
+is
+ 
+not
+ 
+equal
+ 
+to
+ 
+G,
+ 
+it
+ 
+is
+ 
+called
+ 
+a
+ 
+proper
+ 
+subgraph.
+ 
+ 
+A  spanning  subgraph  is  a  subgraph  that  includes  every  vertex  of  the  original  graph.  Even  if  
+edges
+ 
+are
+ 
+removed,
+ 
+the
+ 
+total
+ 
+number
+ 
+of
+ 
+vertices
+ 
+remains
+ 
+identical
+ 
+to
+ 
+the
+ 
+original
+ 
+graph.
+ 
+An
+ 
+induced
+ 
+subgraph
+ 
+is
+ 
+formed
+ 
+by
+ 
+taking
+ 
+a
+ 
+subset
+ 
+of
+ 
+vertices
+ 
+from
+ 
+the
+ 
+original
+ 
+graph
+ 
+and
+ 
+including
+ 
+every
+ 
+edge
+ 
+that
+ 
+connects
+ 
+those
+ 
+specific
+ 
+vertices
+ 
+in
+ 
+the
+ 
+original
+ 
+graph.
+ 
+This
+ 
+is
+ 
+often
+ 
+referred
+ 
+to
+ 
+as
+ 
+a
+ 
+vertex-induced
+ 
+subgraph.
+ 
+ An  edge-induced  subgraph  is  formed  by  taking  a  subset  of  edges  from  the  original  graph.  
+The
+ 
+vertex
+ 
+set
+ 
+of
+ 
+this
+ 
+subgraph
+ 
+consists
+ 
+of
+ 
+only
+ 
+the
+ 
+vertices
+ 
+that
+ 
+are
+ 
+endpoints
+ 
+of
+ 
+the
+ 
+chosen
+ 
+edges.
+ 
+Vertex
+ 
+deletion
+ 
+involves
+ 
+removing
+ 
+a
+ 
+vertex
+ 
+and
+ 
+all
+ 
+edges
+ 
+connected
+ 
+to
+ 
+it.
+ 
+Edge
+ 
+deletion
+ 
+involves
+ 
+removing
+ 
+a
+ 
+specific
+ 
+edge
+ 
+while
+ 
+keeping
+ 
+all
+ 
+original
+ 
+vertices
+ 
+in
+ 
+the
+ 
+graph,
+ 
+which
+ 
+creates
+ 
+a
+ 
+spanning
+ 
+subgraph.
+ 
+Implementation  Details:  NetworkX  Functions  networkX  (imported  as  nx)  is  used  for  the  
+creation,
+ 
+manipulation,
+ 
+and
+ 
+study
+ 
+of
+ 
+the
+ 
+structure
+ 
+of
+ 
+complex
+ 
+networks.
+ 
+nx.Graph():
+ 
+Used
+ 
+to
+ 
+initialize
+ 
+a
+ 
+new
+ 
+undirected
+ 
+graph
+ 
+object.
+ 
+add_edges_from(edges):
+ 
+Adds
+ 
+multiple
+ 
+edges
+ 
+to
+ 
+the
+ 
+graph
+ 
+at
+ 
+once
+ 
+from
+ 
+a
+ 
+provided
+ 
+list
+ 
+of
+ 
+vertex
+ 
+pairs.
+ 
+add_nodes_from(nodes):
+ 
+Adds
+ 
+multiple
+ 
+nodes
+ 
+to
+ 
+the
+ 
+graph
+ 
+from
+ 
+a
+ 
+collection,
+ 
+used
+ 
+here
+ 
+to
+ 
+ensure
+ 
+all
+ 
+original
+ 
+vertices
+ 
+are
+ 
+present
+ 
+in
+ 
+a
+ 
+spanning
+ 
+subgraph.
+ 
+add_edge(u,
+ 
+v):
+ 
+Adds
+ 
+a
+ 
+single
+ 
+edge
+ 
+between
+ 
+nodes
+ 
+u
+ 
+and
+ 
+v.
+ 
+G.copy():
+ 
+Creates
+ 
+a
+ 
+complete
+ 
+copy
+ 
+of
+ 
+the
+ 
+original
+ 
+graph
+ 
+structure,
+ 
+allowing
+ 
+for
+ 
+modifications
+ 
+(like
+ 
+node
+ 
+or
+ 
+edge
+ 
+removal)
+ 
+without
+ 
+affecting
+ 
+the
+ 
+base
+ 
+graph.
+ 
+remove_edges_from(edges):
+ 
+Removes
+ 
+a
+ 
+set
+ 
+of
+ 
+specific
+ 
+edges
+ 
+from
+ 
+the
+ 
+graph.
+ 
+remove_nodes_from(nodes):
+ 
+Removes
+ 
+specific
+ 
+nodes
+ 
+and
+ 
+all
+ 
+edges
+ 
+connected
+ 
+to
+ 
+them,
+ 
+which
+ 
+is
+ 
+the
+ 
+primary
+ 
+method
+ 
+for
+ 
+creating
+ 
+an
+ 
+induced
+ 
+subgraph
+ 
+in
+ 
+the
+ 
+script.
+ 
+nodes()
+ 
+and
+ 
+edges():
+ 
+Properties
+ 
+used
+ 
+to
+ 
+access
+ 
+the
+ 
+list
+ 
+of
+ 
+all
+ 
+vertices
+ 
+and
+ 
+edges
+ 
+currently
+ 
+in
+ 
+the
+ 
+graph.
+ 
+has_edge(u,
+ 
+v):
+ 
+A
+ 
+check
+ 
+used
+ 
+to
+ 
+verify
+ 
+if
+ 
+a
+ 
+specific
+ 
+connection
+ 
+exists
+ 
+between
+ 
+two
+ 
+nodes
+ 
+before
+ 
+attempting
+ 
+to
+ 
+add
+ 
+it
+ 
+to
+ 
+a
+ 
+subgraph.
+ 
+ Matplotlib  Functions  matplotlib.pyplot  is  used  for  the  graphical  representation  of  the  
+networks.
+ 
+plt.figure(figsize):
+ 
+Sets
+ 
+up
+ 
+the
+ 
+drawing
+ 
+area
+ 
+and
+ 
+defines
+ 
+its
+ 
+width
+ 
+and
+ 
+height.
+ 
+plt.subplot(rows,
+ 
+cols,
+ 
+index):
+ 
+Creates
+ 
+a
+ 
+grid
+ 
+of
+ 
+plots,
+ 
+allowing
+ 
+the
+ 
+"Original
+ 
+Graph,"
+ 
+"Spanning
+ 
+Subgraph,"
+ 
+"vertex
+ 
+Induced
+ 
+Subgraph,"
+ 
+and
+ 
+"Edge
+ 
+induced
+ 
+Subgraph"
+ 
+to
+ 
+be
+ 
+displayed
+ 
+together
+ 
+in
+ 
+one
+ 
+window.
+ 
+nx.draw():
+ 
+The
+ 
+primary
+ 
+drawing
+ 
+function
+ 
+that
+ 
+renders
+ 
+the
+ 
+graph.
+ 
+Malcolm  Alfonso                                24B-CO-032                                     page:  21  
+--- PAGE 2 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   nx.circular_layout(G)  is  a  function  from  NetworkX  used  to  position  the  nodes  of  a  graph  G  in  
+a
+ 
+circle
+ 
+for
+ 
+visualization.
+ 
+pos:  Uses  a  predefined  dictionary  of  coordinates  to  ensure  nodes  stay  in  the  same  relative  
+position
+ 
+across
+ 
+different
+ 
+subgraphs.
+ 
+with_labels=True:
+ 
+Displays
+ 
+the
+ 
+node
+ 
+numbers.
+ 
+node_color:
+ 
+Assigns
+ 
+specific
+ 
+colors.
+ 
+node_size:
+ 
+Adjusts
+ 
+the
+ 
+physical
+ 
+size
+ 
+of
+ 
+the
+ 
+vertices
+ 
+on
+ 
+the
+ 
+plot.
+ 
+plt.title():
+ 
+Adds
+ 
+a
+ 
+descriptive
+ 
+label
+ 
+to
+ 
+each
+ 
+individual
+ 
+subgraph
+ 
+plot.
+ 
+plt.tight_layout():
+ 
+Automatically
+ 
+adjusts
+ 
+the
+ 
+spacing
+ 
+between
+ 
+subplots
+ 
+so
+ 
+that
+ 
+titles
+ 
+and
+ 
+labels
+ 
+do
+ 
+not
+ 
+overlap.
+ 
+plt.show():
+ 
+Renders
+ 
+and
+ 
+displays
+ 
+the
+ 
+final
+ 
+window
+ 
+containing
+ 
+all
+ 
+the
+ 
+generated
+ 
+plots.
+ 
+ 
+Code:   
+1)  using  networkx:  
+import  networkx  as  nx  
+import  matplotlib.pyplot  as  plt  
+ 
+def  subgraphs_with_networkx():  
+    G  =  nx.Graph()  
+    edges  =  [  
+        ('V1','V2'),  ('V2','V3'),  ('V3','V4'),  ('V4','V5'),  
+        ('V5','V6'),  ('V6','V7'),  ('V7','V8'),  ('V8','V1'),  
+        ('V1','V5'),  ('V2','V6'),  ('V3','V7'),  ('V4','V8'),  
+        ('V1','V3'),  ('V1','V7'),  ('V2','V4'),  ('V2','V8'),  
+        ('V3','V5'),  ('V4','V6'),  ('V5','V7'),  ('V6','V8')  
+    ]  
+    G.add_edges_from(edges)  
+    pos  =  nx.circular_layout(G)  
+    spanning_edges  =  [  
+        ('V1','V2'),  ('V2','V3'),  ('V3','V4'),  ('V4','V5'),  
+        ('V5','V6'),  ('V6','V7'),  ('V7','V8')  
+    ]  
+ 
+    G_spanning  =  nx.Graph()  
+Malcolm  Alfonso                                24B-CO-032                                     page:  22  
+--- PAGE 3 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”       G_spanning.add_nodes_from(G.nodes())  
+    G_spanning.add_edges_from(spanning_edges)  
+ 
+    induced_nodes  =  ['V1',  'V2',  'V3']  
+    G_induced  =  G.subgraph(induced_nodes).copy()  
+    G_induced.add_edge('V1',  'V3')  
+ 
+    edge_induced_edges  =  [  
+        ('V1','V3'),  
+        ('V2','V6'),  
+        ('V4','V8')  
+    ]  
+    G_edge_induced  =  nx.Graph()  
+    G_edge_induced.add_edges_from(edge_induced_edges)  
+    fig,  axes  =  plt.subplots(2,  2,  figsize=(12,  10))  
+ 
+    def  draw(ax,  graph,  title,  color):  
+        nx.draw(graph,  pos,  with_labels=True,  ax=ax,  
+                node_color=color,  node_size=1200)  
+        ax.set_title(title)  
+        ax.set_aspect('equal')  
+ 
+    draw(axes[0,0],  G,  "Original  Graph",  'lightblue')  
+    draw(axes[0,1],  G_spanning,  "Spanning  Subgraph",  'lightgreen')  
+    draw(axes[1,0],  G_induced,  "Vertex-Induced  Subgraph",  'orange')  
+    draw(axes[1,1],  G_edge_induced,  "Edge-Induced  Subgraph",  'pink')  
+ 
+    plt.tight_layout()  
+    plt.show()  
+Malcolm  Alfonso                                24B-CO-032                                     page:  23  
+--- PAGE 4 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   subgraphs_with_networkx()  
+Output:   
+ 
+2)  Without  NetworkX  
+import  matplotlib.pyplot  as  plt  
+import  math  
+ 
+def  circular_layout(nodes):  
+    n  =  len(nodes)  
+    pos  =  {}  
+    for  i,  node  in  enumerate(nodes):  
+        angle  =  2  *  math.pi  *  i  /  n  
+        pos[node]  =  (math.cos(angle),  math.sin(angle))  
+    return  pos  
+ 
+def  draw_graph(ax,  nodes,  edges,  pos,  title,  color):  
+ 
+Malcolm  Alfonso                                24B-CO-032                                     page:  24  
+
+--- PAGE 5 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”       for  u,  v  in  edges:  
+        x_values  =  [pos[u][0],  pos[v][0]]  
+        y_values  =  [pos[u][1],  pos[v][1]]  
+        ax.plot(x_values,  y_values,  color='green')  
+ 
+    for  node  in  nodes:  
+        x,  y  =  pos[node]  
+        ax.scatter(x,  y,  s=500,  color=color)  
+        ax.text(x,  y,  node,  ha='center',  va='center',  fontsize=10,  color='black')  
+ 
+    ax.set_title(title)  
+    ax.set_aspect('equal')  
+    ax.axis('off')  
+ 
+def  subgraphs_without_networkx():  
+ 
+    nodes  =  ['V1','V2','V3','V4','V5','V6','V7','V8']  
+ 
+    edges  =  [  
+        ('V1','V2'),  ('V2','V3'),  ('V3','V4'),  ('V4','V5'),  
+        ('V5','V6'),  ('V6','V7'),  ('V7','V8'),  ('V8','V1'),  
+        ('V1','V5'),  ('V2','V6'),  ('V3','V7'),  ('V4','V8'),  
+        ('V1','V3'),  ('V1','V7'),   ('V2','V4'),  ('V2','V8'),  
+        ('V3','V5'),  ('V4','V6'),  ('V5','V7'),  ('V6','V8')  
+    ]  
+    pos  =  circular_layout(nodes)  
+    spanning_edges  =  [  
+        ('V1','V2'),  ('V2','V3'),  ('V3','V4'),  ('V4','V5'),  
+        ('V5','V6'),  ('V6','V7'),  ('V7','V8')  
+Malcolm  Alfonso                                24B-CO-032                                     page:  25  
+--- PAGE 6 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”       ]  
+    induced_nodes  =  ['V1',  'V2',  'V3']  
+    induced_edges  =  [e  for  e  in  edges  if  e[0]  in  induced_nodes  and  e[1]  in  induced_nodes]  
+    edge_induced_edges  =  [  
+        ('V1','V3'),  
+        ('V2','V6'),  
+        ('V4','V8')  
+    ]  
+    edge_induced_nodes  =  list(set([u  for  u,  v  in  edge_induced_edges]  +  
+                                 [v  for  u,  v  in  edge_induced_edges]))  
+ 
+    fig,  axes  =  plt.subplots(2,  2,  figsize=(12,  10))  
+ 
+    draw_graph(axes[0,0],  nodes,  edges,  pos,  "Original  Graph",  'lightblue')  
+    draw_graph(axes[0,1],  nodes,  spanning_edges,  pos,  "Spanning  Subgraph",  'lightblue')  
+    draw_graph(axes[1,0],  induced_nodes,  induced_edges,  pos,  "Vertex-Induced  Subgraph",  
+'lightblue')
+ 
+    draw_graph(axes[1,1],  edge_induced_nodes,  edge_induced_edges,  pos,  "Edge-Induced  
+Subgraph",
+ 
+'lightblue')
+ 
+    plt.tight_layout()  
+    plt.show()  
+subgraphs_without_networkx()  
+Output:   
+Malcolm  Alfonso                                24B-CO-032                                     page:  26  
+--- PAGE 7 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Conclusion:  The  python  code  to  implement  various  subgraphs  such  as  induced  subgraphs,  
+spanning
+ 
+subgraphs
+ 
+and
+ 
+edge
+ 
+deleted
+ 
+subgraphs
+ 
+was
+ 
+successfully
+ 
+implemented.
+ 
+Malcolm  Alfonso                                24B-CO-032                                     page:  27  

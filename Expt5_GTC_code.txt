@@ -1,0 +1,35 @@
+1)  
+import  networkx  as  nx  
+import  numpy  as  np  
+import  matplotlib.pyplot  as  plt  
+ 
+n  =  int(input("Enter  number  of  vertices:  "))  
+ 
+print("Enter  adjacency  matrix:")  
+ 
+adj_matrix  =  []  
+for  i  in  range(n):  
+    row  =  list(map(int,  input().split()))  
+    adj_matrix.append(row)  
+ 
+adj_matrix  =  np.array(adj_matrix)  
+ 
+G  =  nx.from_numpy_array(adj_matrix)  
+ 
+L  =  nx.line_graph(G)  
+ 
+plt.figure(figsize=(10,5))  
+ 
+plt.subplot(1,2,1)  
+pos1  =  nx.spring_layout(G)  
+nx.draw(G,  pos1,  with_labels=True,  node_color="lightblue",  node_size=2000)  
+plt.title("Original  Graph")  
+ 
+plt.subplot(1,2,2)  
+Malcolm  Alfonso                                       24B-CO-032  
+--- PAGE 3 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   pos2  =  nx.spring_layout(L)  
+nx.draw(L,  pos2,  with_labels=True,  node_color="lightgreen",  node_size=2000)  
+plt.title("Line  Graph")  
+ 
+plt.show()

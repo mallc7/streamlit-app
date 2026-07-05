@@ -1,0 +1,55 @@
+1)  using  networkx:  
+import  networkx  as  nx  
+import  matplotlib.pyplot  as  plt  
+ 
+def  subgraphs_with_networkx():  
+    G  =  nx.Graph()  
+    edges  =  [  
+        ('V1','V2'),  ('V2','V3'),  ('V3','V4'),  ('V4','V5'),  
+        ('V5','V6'),  ('V6','V7'),  ('V7','V8'),  ('V8','V1'),  
+        ('V1','V5'),  ('V2','V6'),  ('V3','V7'),  ('V4','V8'),  
+        ('V1','V3'),  ('V1','V7'),  ('V2','V4'),  ('V2','V8'),  
+        ('V3','V5'),  ('V4','V6'),  ('V5','V7'),  ('V6','V8')  
+    ]  
+    G.add_edges_from(edges)  
+    pos  =  nx.circular_layout(G)  
+    spanning_edges  =  [  
+        ('V1','V2'),  ('V2','V3'),  ('V3','V4'),  ('V4','V5'),  
+        ('V5','V6'),  ('V6','V7'),  ('V7','V8')  
+    ]  
+ 
+    G_spanning  =  nx.Graph()  
+Malcolm  Alfonso                                24B-CO-032                                     page:  22  
+--- PAGE 3 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”       G_spanning.add_nodes_from(G.nodes())  
+    G_spanning.add_edges_from(spanning_edges)  
+ 
+    induced_nodes  =  ['V1',  'V2',  'V3']  
+    G_induced  =  G.subgraph(induced_nodes).copy()  
+    G_induced.add_edge('V1',  'V3')  
+ 
+    edge_induced_edges  =  [  
+        ('V1','V3'),  
+        ('V2','V6'),  
+        ('V4','V8')  
+    ]  
+    G_edge_induced  =  nx.Graph()  
+    G_edge_induced.add_edges_from(edge_induced_edges)  
+    fig,  axes  =  plt.subplots(2,  2,  figsize=(12,  10))  
+ 
+    def  draw(ax,  graph,  title,  color):  
+        nx.draw(graph,  pos,  with_labels=True,  ax=ax,  
+                node_color=color,  node_size=1200)  
+        ax.set_title(title)  
+        ax.set_aspect('equal')  
+ 
+    draw(axes[0,0],  G,  "Original  Graph",  'lightblue')  
+    draw(axes[0,1],  G_spanning,  "Spanning  Subgraph",  'lightgreen')  
+    draw(axes[1,0],  G_induced,  "Vertex-Induced  Subgraph",  'orange')  
+    draw(axes[1,1],  G_edge_induced,  "Edge-Induced  Subgraph",  'pink')  
+ 
+    plt.tight_layout()  
+    plt.show()  
+Malcolm  Alfonso                                24B-CO-032                                     page:  23  
+--- PAGE 4 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   subgraphs_with_networkx()

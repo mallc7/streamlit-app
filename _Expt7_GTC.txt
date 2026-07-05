@@ -1,0 +1,615 @@
+--- PAGE 1 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   Experiment  No:  7                                                                                            Date:  9  /  4  /  26  
+Aim:  To  implement  shortest  path  algorithm  in  order  to  compute  the  shortest  path  from  the  
+source
+ 
+vertex
+ 
+to
+ 
+all
+ 
+the
+ 
+other
+ 
+vertices
+ 
+in
+ 
+a
+ 
+weighted
+ 
+graph.
+ 
+ 
+Theory:  In  a  weighted  graph,  every  edge  is  assigned  a  numerical  weight  representing  length,  
+cost,
+ 
+or
+ 
+time.
+ 
+The
+ 
+shortest
+ 
+path
+ 
+problem
+ 
+aims
+ 
+to
+ 
+find
+ 
+a
+ 
+route
+ 
+between
+ 
+two
+ 
+vertices
+ 
+such
+ 
+that
+ 
+the
+ 
+sum
+ 
+of
+ 
+the
+ 
+weights
+ 
+of
+ 
+the
+ 
+edges
+ 
+on
+ 
+that
+ 
+path
+ 
+is
+ 
+minimized.
+ 
+This
+ 
+is
+ 
+a
+ 
+fundamental
+ 
+problem
+ 
+in
+ 
+network
+ 
+optimization.
+ 
+Dijkstra’s  algorithm  is  a  greedy  algorithm  used  to  find  the  shortest  path  from  a  single  source  
+node
+ 
+to
+ 
+all
+ 
+other
+ 
+nodes
+ 
+in
+ 
+a
+ 
+graph
+ 
+with
+ 
+non-negative
+ 
+edge
+ 
+weights.
+ 
+It
+ 
+works
+ 
+by
+ 
+maintaining
+ 
+a
+ 
+set
+ 
+of
+ 
+vertices
+ 
+whose
+ 
+shortest
+ 
+distance
+ 
+from
+ 
+the
+ 
+source
+ 
+is
+ 
+already
+ 
+known.
+ 
+ 
+Dijkstra’s  Algorithm:  
+1.  Set  l(u0)  =  0,  l(v)  =  ∞  for  v  ≠  u0,  S0  =  {u0}  and  i  =  0.  
+2.  For  each  v  ∈  Si,  replace  l(v)  by  min{l(v),  l(ui)  +  w(uiv)}.  
+   Compute  min{l(v)}  over  v  ∉  Si  and  let  u(i+1)  denote  a  vertex  for  which  this  minimum  is  
+attained.
+ 
+   Set  S(i+1)  =  Si  ∪  {u(i+1)}.  
+3.  If  i  =  v  −  1,  stop.  If  i  <  v  −  1,  replace  i  by  i  +  1  and  go  to  step  2.  
+nx.single_source_dijkstra_path(G,  source):  This  function  returns  the  actual  shortest  paths  
+from
+ 
+the
+ 
+source
+ 
+node
+ 
+to
+ 
+all
+ 
+other
+ 
+nodes.
+ 
+Each
+ 
+path
+ 
+is
+ 
+represented
+ 
+as
+ 
+a
+ 
+list
+ 
+of
+ 
+nodes
+ 
+showing
+ 
+the
+ 
+sequence
+ 
+of
+ 
+vertices
+ 
+forming
+ 
+the
+ 
+shortest
+ 
+path.
+ 
+nx.single_source_dijkstra_path_length(G,  source):  This  function  computes  the  shortest  path  
+lengths
+ 
+from
+ 
+a
+ 
+given
+ 
+source
+ 
+vertex
+ 
+to
+ 
+all
+ 
+other
+ 
+vertices
+ 
+in
+ 
+the
+ 
+graph
+ 
+using
+ 
+Dijkstra’s
+ 
+algorithm.
+ 
+It
+ 
+returns
+ 
+a
+ 
+dictionary
+ 
+where
+ 
+the
+ 
+keys
+ 
+are
+ 
+nodes
+ 
+and
+ 
+the
+ 
+values
+ 
+are
+ 
+the
+ 
+minimum
+ 
+distances
+ 
+from
+ 
+the
+ 
+source
+ 
+node.
+ 
+nx.get_edge_attributes(G,  'weight'):  This  function  retrieves  the  weights  of  all  edges  in  the  
+graph.
+ 
+It
+ 
+returns
+ 
+a
+ 
+dictionary
+ 
+where
+ 
+each
+ 
+edge
+ 
+is
+ 
+mapped
+ 
+to
+ 
+its
+ 
+corresponding
+ 
+weight.
+ 
+nx.draw_networkx_edge_labels(G,  pos,  edge_labels):  This  function  is  used  to  display  the  
+weights
+ 
+(or
+ 
+labels)
+ 
+on
+ 
+the
+ 
+edges.
+ 
+The
+ 
+edge_labels
+ 
+parameter
+ 
+provides
+ 
+the
+ 
+mapping
+ 
+of
+ 
+edges
+ 
+to
+ 
+their
+ 
+weights,
+ 
+and
+ 
+optional
+ 
+styling
+ 
+such
+ 
+as
+ 
+background
+ 
+box
+ 
+improves
+ 
+readability.
+ 
+nx.draw_networkx_edges(G,  pos,  edgelist,  width):  This  function  is  also  used  to  highlight  
+specific
+ 
+edges
+ 
+by
+ 
+passing
+ 
+a
+ 
+list
+ 
+of
+ 
+edges
+ 
+(edgelist).
+ 
+Increasing
+ 
+the
+ 
+width
+ 
+parameter
+ 
+makes
+ 
+these
+ 
+edges
+ 
+more
+ 
+prominent,
+ 
+which
+ 
+is
+ 
+useful
+ 
+for
+ 
+highlighting
+ 
+the
+ 
+shortest
+ 
+path.
+ 
+ 
+Malcolm  Alfonso                                24B-CO-032                                      
+--- PAGE 2 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”    
+Code:  import  networkx  as  nx  
+import  matplotlib.pyplot  as  plt  
+G  =  nx.Graph()  
+edges  =  [  
+    ('v1','v5',3),  ('v1','v3',14),  ('v1','v2',15),  
+    ('v5','v3',9),  ('v5','v6',15),  
+    ('v3','v6',8),  ('v3','v4',6),  
+    ('v6','v4',9),  ('v6','v7',8),  
+    ('v4','v7',3),  ('v4','v8',9),  ('v4','v2',2),  
+    ('v7','v8',2),  
+    ('v2','v8',17)  
+]  
+G.add_weighted_edges_from(edges)  
+source  =  'v1'  
+distances  =  nx.single_source_dijkstra_path_length(G,  source)  
+paths  =  nx.single_source_dijkstra_path(G,  source)  
+print("Shortest  distances  from",  source)  
+for  node  in  distances:  
+    print(f"{node}:  {distances[node]}  via  path  {paths[node]}")  
+pos  =  {  
+    'v5':  (0,  2),  
+    'v1':  (2,  3),  
+    'v2':  (4,  2),  
+    'v6':  (0,  1),  
+    'v3':  (2,  1.5),  
+    'v4':  (4,  1),  
+    'v7':  (2,  0),  
+    'v8':  (5.5,  0.5)  
+Malcolm  Alfonso                                24B-CO-032                                      
+--- PAGE 3 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   }  
+plt.figure(figsize=(10,  7))  
+nx.draw_networkx_nodes(G,  pos,  node_size=2000)  
+nx.draw_networkx_edges(G,  pos)  
+nx.draw_networkx_labels(G,  pos,  font_size=10)  
+labels  =  nx.get_edge_attributes(G,  'weight')  
+nx.draw_networkx_edge_labels(  
+    G,  pos,  
+    edge_labels=labels,  
+    font_size=9,  
+    bbox=dict(facecolor='white',  alpha=0.7)  
+)  
+target  =  'v8'  
+path  =  paths[target]  
+path_edges  =  list(zip(path,  path[1:]))  
+nx.draw_networkx_edges(G,  pos,  edgelist=path_edges,  width=3)  
+plt.title(f"Shortest  path  from  {source}  to  {target}:  {path}")  
+plt.axis('off')  
+plt.show()  
+Output:   
+Malcolm  Alfonso                                24B-CO-032                                      
+--- PAGE 4 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   
+ 
+ 
+1)  Without  NetworkX  
+import  networkx  as  nx  
+import  matplotlib.pyplot  as  plt  
+import  heapq  
+G  =  nx.Graph()  
+edges  =  [  
+    ('v1','v5',3),  ('v1','v3',14),  ('v1','v2',15),  
+    ('v5','v3',9),  ('v5','v6',15),  
+    ('v3','v6',8),  ('v3','v4',6),  
+    ('v6','v4',9),  ('v6','v7',8),  
+Malcolm  Alfonso                                24B-CO-032                                      
+
+--- PAGE 5 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”       ('v4','v7',3),  ('v4','v8',9),  ('v4','v2',2),  
+    ('v7','v8',2),  
+    ('v2','v8',17)  
+]  
+G.add_weighted_edges_from(edges)  
+graph  =  {}  
+for  u,  v,  w  in  edges:  
+    graph.setdefault(u,  []).append((v,  w))  
+    graph.setdefault(v,  []).append((u,  w))   
+def  dijkstra(graph,  start):  
+    distances  =  {node:  float('inf')  for  node  in  graph}  
+    previous  =  {node:  None  for  node  in  graph}  
+    distances[start]  =  0  
+    pq  =  [(0,  start)]  
+    while  pq:  
+        current_dist,  current_node  =  heapq.heappop(pq)  
+        if  current_dist  >  distances[current_node]:  
+            continue  
+        for  neighbor,  weight  in  graph[current_node]:  
+            dist  =  current_dist  +  weight  
+            if  dist  <  distances[neighbor]:  
+                distances[neighbor]  =  dist  
+                previous[neighbor]  =  current_node  
+                heapq.heappush(pq,  (dist,  neighbor))  
+    return  distances,  previous  
+source  =  'v1'  
+distances,  previous  =  dijkstra(graph,  source)  
+ 
+def  get_path(previous,  target):  
+Malcolm  Alfonso                                24B-CO-032                                      
+--- PAGE 6 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”       path  =  []  
+    while  target:  
+        path.append(target)  
+        target  =  previous[target]  
+    return  path[::-1]  
+paths  =  {node:  get_path(previous,  node)  for  node  in  graph}  
+print("Shortest  distances  from",  source)  
+for  node  in  distances:  
+    print(f"{node}:  {distances[node]}  via  path  {paths[node]}")  
+pos  =  {  
+    'v5':  (0,  2),  
+    'v1':  (2,  3),  
+    'v2':  (4,  2),  
+    'v6':  (0,  1),  
+    'v3':  (2,  1.5),  
+    'v4':  (4,  1),  
+    'v7':  (2,  0),  
+    'v8':  (5.5,  0.5)  
+}  
+plt.figure(figsize=(10,  7))  
+nx.draw_networkx_nodes(G,  pos,  node_size=2000)  
+nx.draw_networkx_edges(G,  pos)  
+nx.draw_networkx_labels(G,  pos,  font_size=10)  
+labels  =  nx.get_edge_attributes(G,  'weight')  
+nx.draw_networkx_edge_labels(  
+    G,  pos,  
+    edge_labels=labels,  
+    font_size=9,  
+    bbox=dict(facecolor='white',  alpha=0.7)  
+Malcolm  Alfonso                                24B-CO-032                                      
+--- PAGE 7 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   )  
+target  =  'v8'  
+path  =  paths[target]  
+path_edges  =  list(zip(path,  path[1:]))  
+nx.draw_networkx_edges(G,  pos,  edgelist=path_edges,  width=3)  
+plt.title(f"Shortest  path  from  {source}  to  {target}:  {path}")  
+plt.axis('off')  
+plt.show()  
+Output:   
+ 
+ 
+Conclusion:  The  python  code  to  implement  shortest  path  algorithm  in  order  to  compute  the  
+shortest
+ 
+path
+ 
+from
+ 
+the
+ 
+source
+ 
+vertex
+ 
+to
+ 
+all
+ 
+the
+ 
+other
+ 
+vertices
+ 
+in
+ 
+a
+ 
+weighted
+ 
+graph
+ 
+was
+ 
+successfully
+ 
+implemented.
+ 
+Malcolm  Alfonso                                24B-CO-032                                      

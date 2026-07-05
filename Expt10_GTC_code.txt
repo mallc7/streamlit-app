@@ -1,0 +1,101 @@
+import  networkx  as  nx  
+import  matplotlib.pyplot  as  plt  
+ 
+def  find_hamiltonian_cycle(G,  start):  
+    n  =  len(G.nodes)  
+    path  =  [start]  
+    visited  =  set([start])  
+ 
+    def  backtrack(current):  
+        if  len(path)  ==  n:  
+            if  start  in  G.neighbors(current):  
+                return  True  
+            return  False  
+ 
+        for  neighbor  in  G.neighbors(current):  
+            if  neighbor  not  in  visited:  
+                visited.add(neighbor)  
+                path.append(neighbor)  
+ 
+                if  backtrack(neighbor):  
+                    return  True  
+ 
+                path.pop()  
+                visited.remove(neighbor)  
+ 
+        return  False  
+ 
+    if  backtrack(start):  
+Malcolm  Alfonso                                24B-CO-032                                      
+--- PAGE 3 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”           path.append(start)   
+        return  path  
+    return  None  
+ 
+pos  =  {  
+    1:  (0,  3),  
+    2:  (2.5,  2),  
+    3:  (2.5,  0),  
+    4:  (0,  -1),  
+    5:  (-2,  0),  
+    6:  (-2,  2)  
+}  
+ 
+G1  =  nx.Graph()  
+ 
+edges_A  =  [  
+    (1,2),(1,5),(1,6),  
+    (2,4),(2,6),  
+    (3,4),(3,6),  
+    (4,5),(4,6),  
+    (5,6)  
+]  
+ 
+G1.add_edges_from(edges_A)  
+ 
+cycle_A  =  find_hamiltonian_cycle(G1,  1)  
+ 
+plt.figure(figsize=(6,6))  
+nx.draw(G1,  pos,  with_labels=True,  node_size=800)  
+Malcolm  Alfonso                                24B-CO-032                                      
+--- PAGE 4 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”    
+if  cycle_A:  
+    print("Graph  A  Hamiltonian  Cycle  Found:")  
+    print(cycle_A)  
+    cycle_edges  =  list(zip(cycle_A[:-1],  cycle_A[1:]))  
+    nx.draw_networkx_edges(G1,  pos,  edgelist=cycle_edges,  edge_color='red',  width=3)  
+else:  
+    print("Graph  A  has  NO  Hamiltonian  cycle.")  
+ 
+plt.title("Graph  A")  
+plt.show()  
+ 
+G2  =  nx.Graph()  
+ 
+edges_B  =  [  
+    (1,2),(1,4),  
+    (2,3),(2,5),(2,6),  
+    (3,4),  
+    (4,5),(4,6),  
+]  
+ 
+G2.add_edges_from(edges_B)  
+ 
+cycle_B  =  find_hamiltonian_cycle(G2,  1)  
+ 
+plt.figure(figsize=(6,6))  
+nx.draw(G2,  pos,  with_labels=True,  node_size=800)  
+ 
+if  cycle_B:  
+Malcolm  Alfonso                                24B-CO-032                                      
+--- PAGE 5 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”       print("Graph  B  Hamiltonian  Cycle  Found:")  
+    print(cycle_B)  
+    cycle_edges  =  list(zip(cycle_B[:-1],  cycle_B[1:]))  
+    nx.draw_networkx_edges(G2,  pos,  edgelist=cycle_edges,  edge_color='red',  width=3)  
+else:  
+    print("Graph  B  has  NO  Hamiltonian  cycle.")  
+ 
+plt.title("Graph  B")  
+plt.show()

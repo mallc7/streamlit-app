@@ -1,0 +1,54 @@
+import  networkx  as  nx  
+import  matplotlib.pyplot  as  plt  
+def  mst_from_image():  
+    edges  =  [  
+        ('A',  'B',  4),  
+        ('A',  'D',  5),  
+        ('A',  'C',  6),  
+        ('B',  'C',  1),  
+        ('C',  'D',  2),  
+        ('B',  'E',  7),  
+        ('D',  'F',  5),  
+        ('C',  'E',  5),  
+        ('C',  'F',  4),  
+        ('E',  'F',  1),  
+        ('E',  'G',  6),  
+        ('F',  'G',  8)  
+    ]  
+    G  =  nx.Graph()  
+    G.add_weighted_edges_from(edges)  
+    mst  =  nx.minimum_spanning_tree(G,  algorithm='kruskal')  
+    mst_edges  =  list(mst.edges(data=True))  
+    mst_edges  =  sorted(mst_edges,  key=lambda  x:  x[2]['weight'])  
+    pos  =  nx.spring_layout(G,  seed=42)  
+    steps  =  []  
+    current  =  []  
+    total  =  0  
+    for  u,  v,  data  in  mst_edges:  
+        w  =  data['weight']  
+Malcolm  Alfonso                                24B-CO-032                                      
+--- PAGE 3 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”           prev  =  total  
+        total  +=  w  
+        current.append((u,  v,  w))  
+        steps.append((u,  v,  w,  list(current),  prev,  total))  
+    fig,  axes  =  plt.subplots(2,  3,  figsize=(15,  8))  
+    for  i,  ax  in  enumerate(axes.flatten()):  
+        if  i  >=  len(steps):  
+            ax.axis('off')  
+            continue  
+        u,  v,  w,  curr,  prev,  total_now  =  steps[i]  
+        temp  =  nx.Graph()  
+        temp.add_weighted_edges_from(curr)  
+        nx.draw(temp,  pos,  with_labels=True,  ax=ax,  node_color='lightblue')  
+        labels  =  nx.get_edge_attributes(temp,  'weight')  
+        nx.draw_networkx_edge_labels(temp,  pos,  edge_labels=labels,  ax=ax)  
+        if  i  ==  0:  
+            sum_text  =  f"{w}"  
+        else:  
+            sum_text  =  f"{prev}  +  {w}  =  {total_now}"  
+        ax.set_title(f"Step  {i+1}:  ({u}-{v})  w={w}\nTotal:  {sum_text}")  
+        print(f"Step  {i+1}:  {sum_text}")  
+    plt.tight_layout()  
+    plt.show()  
+mst_from_image()

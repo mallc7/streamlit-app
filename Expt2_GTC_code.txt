@@ -1,0 +1,138 @@
+1)  using  networkx:  
+import  networkx  as  nx  
+import  matplotlib.pyplot  as  plt  
+from  collections  import  defaultdict  
+import  itertools  
+import  math  
+ 
+def  Degree(G):  
+    list1  =  []  
+    for  node  in  G.nodes():  
+        list1.append(G.degree(node))  
+    list1.sort()  
+    return  list1  
+ 
+def  cycles(G):  
+    cycles  =  nx.cycle_basis(G)  
+    sortBySize  =  defaultdict(int)  
+ 
+    for  cycle  in  cycles:  
+        sortBySize[len(cycle)]  +=  1  
+  
+    return  sortBySize  
+ 
+def  checkIsomorphism(G1,  G2):  
+    if  (G1.number_of_nodes()  ==  G2.number_of_nodes())  and  (G1.number_of_edges()  
+==
+ 
+G2.number_of_edges()):
+ 
+        if  Degree(G1)  ==  Degree(G2):  
+            if  cycles(G1)  ==  cycles(G2):  
+Malcolm  Alfonso                                24B-CO-032                                     page:  9  
+--- PAGE 4 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”                   return  True  
+    return  False  
+ 
+def  show_bijection(G1,  G2):  
+    if  G1.number_of_nodes()  !=  G2.number_of_nodes():  
+        return  None  
+ 
+    nodes1  =  list(G1.nodes())  
+    nodes2  =  list(G2.nodes())  
+ 
+    for  perm  in  itertools.permutations(nodes2):  
+        mapping  =  dict(zip(nodes1,  perm))  
+ 
+        valid  =  True  
+        for  u,  v  in  G1.edges():  
+            if  not  G2.has_edge(mapping[u],  mapping[v]):  
+                valid  =  False  
+                break  
+ 
+        if  valid:  
+            return  mapping  
+ 
+    return  None  
+ 
+plt.rcParams['font.family']  =  'DejaVu  Sans'  
+ 
+plt.figure(figsize=(10,  8))  
+ 
+G3_a  =  nx.Graph()  
+Malcolm  Alfonso                                24B-CO-032                                     page:  10  
+--- PAGE 5 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   G3_a.add_edges_from([  
+    ('a','b'),  ('b','c'),  ('c','d'),  ('d','a'),  
+    ('a','e'),  ('b','f'),  ('c','g'),  ('d','h'),  
+    ('e','f'),  ('f','g'),  ('g','h'),  ('h','e')  
+])  
+ 
+G3_b  =  nx.Graph()  
+G3_b.add_edges_from([  
+    ('v','y'),  ('v','x'),  ('v','w'),  
+    ('u','y'),  ('u','x'),  ('u','w'),  
+    ('t','z'),  ('t','y'),  ('t','w'),  
+    ('s','z'),  ('s','y'),  ('s','x'),  
+    ('z','v')  
+])  
+ 
+G3_c  =  nx.Graph()  
+ 
+outer_nodes  =  ['θ','α','β','γ','δ','ε','ζ','η']  
+ 
+for  i  in  range(len(outer_nodes)):  
+    G3_c.add_edge(outer_nodes[i],  outer_nodes[(i+1)  %  len(outer_nodes)])  
+ 
+print("\n---  Isomorphism  Results  ---")  
+ 
+pairs  =  [  
+    ("A",  G3_a,  "B",  G3_b),  
+    ("A",  G3_a,  "C",  G3_c),  
+    ("B",  G3_b,  "C",  G3_c)  
+]  
+Malcolm  Alfonso                                24B-CO-032                                     page:  11  
+--- PAGE 6 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”    
+for  name1,  G1,  name2,  G2  in  pairs:  
+    if  checkIsomorphism(G1,  G2):  
+        print(f"Graph  {name1}  and  Graph  {name2}  are  isomorphic")  
+        print("Bijection:",  show_bijection(G1,  G2))  
+    else:  
+        print(f"Graph  {name1}  and  Graph  {name2}  are  NOT  isomorphic")  
+ 
+plt.subplot(2,  2,  1)  
+pos3a  =  {  
+    'a':  (-2,  -2),  'b':  (2,  -2),  
+    'c':  (2,  2),  'd':  (-2,  2),  
+    'e':  (-1,  -1),  'f':  (1,  -1),  
+    'g':  (1,  1),  'h':  (-1,  1)  
+}  
+nx.draw(G3_a,  pos3a,  with_labels=True,  node_color='blue',  node_size=800)  
+plt.title("Graph  A")  
+ 
+plt.subplot(2,  2,  2)  
+pos3b  =  {  
+    's':  (0,  0),  'w':  (4,  0),  
+    't':  (0,  1),  'x':  (4,  1),  
+    'v':  (0,  2),  'y':  (4,  2),  
+    'u':  (0,  3),  'z':  (4,  3)  
+}  
+nx.draw(G3_b,  pos3b,  with_labels=True,  node_color='yellow',  node_size=800)  
+plt.title("Graph  B")  
+ 
+plt.subplot(2,  2,  3)  
+Malcolm  Alfonso                                24B-CO-032                                     page:  12  
+--- PAGE 7 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”    
+pos3c  =  {}  
+ 
+for  i,  node  in  enumerate(outer_nodes):  
+    angle  =  2  *  math.pi  *  i  /  len(outer_nodes)  
+    pos3c[node]  =  (2  *  math.cos(angle),  2  *  math.sin(angle))  
+ 
+nx.draw(G3_c,  pos3c,  with_labels=True,  node_color='green',  node_size=800)  
+plt.title("Graph  C  (Greek-labelled  C8)")  
+ 
+plt.tight_layout()  
+plt.show()

@@ -1,0 +1,647 @@
+--- PAGE 1 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   Experiment  No:  6                                                                                           Date:  2/  4  /  26  
+ 
+Aim:  To  implement  finding  the  minimum  spanning  tree  for  a  given  graph  using  Kruskal's  
+algorithm,
+ 
+ensuring
+ 
+all
+ 
+vertices
+ 
+are
+ 
+connected
+ 
+with
+ 
+the
+ 
+minimum
+ 
+possible
+ 
+total
+ 
+edge
+ 
+weight
+ 
+and
+ 
+without
+ 
+forming
+ 
+cycles.
+ 
+ 
+Theory:  A  Minimum  Spanning  Tree  (MST)  is  a  spanning  tree  of  a  connected,  weighted,  and  
+undirected
+ 
+graph
+ 
+that
+ 
+connects
+ 
+all
+ 
+the
+ 
+vertices
+ 
+together
+ 
+with
+ 
+the
+ 
+minimum
+ 
+possible
+ 
+total
+ 
+edge
+ 
+weight
+ 
+and
+ 
+without
+ 
+forming
+ 
+any
+ 
+cycles.
+ 
+A
+ 
+spanning
+ 
+tree
+ 
+is
+ 
+a
+ 
+subgraph
+ 
+that
+ 
+includes
+ 
+all
+ 
+the
+ 
+vertices
+ 
+of
+ 
+the
+ 
+original
+ 
+graph
+ 
+and
+ 
+forms
+ 
+a
+ 
+tree
+ 
+structure.
+ 
+For
+ 
+a
+ 
+graph
+ 
+with
+ 
+𝑛
+vertices,
+ 
+any
+ 
+spanning
+ 
+tree
+ 
+will
+ 
+always
+ 
+have
+ 
+exactly
+ 
+n−1
+ 
+edges.
+ 
+ 
+Kruskal’s  Algorithm  is  used  to  find  the  Minimum  spanning  tree  ,  here  is  the  algorithm:  
+1.  Choose  a  link  e1  such  that  w(e1)  is  as  small  as  possible.  
+2.  If  edges  e1,  e2,  ...,  ei  have  been  chosen,  then  choose  an  edge  e(i+1)  from  E  \  {e1,  e2,  ...,  ei}  
+in
+ 
+such
+ 
+a
+ 
+way
+ 
+that:
+ 
+   (i)  G[{e1,  e2,  ...,  e(i+1)}]  is  acyclic;  
+   (ii)  w(e(i+1))  is  as  small  as  possible  subject  to  (i).  
+3.  Stop  when  step  2  cannot  be  implemented  further.  
+To  efficiently  manage  and  check  whether  two  vertices  belong  to  the  same  component,  a  
+Disjoint
+ 
+Set
+ 
+(Union-Find)
+ 
+data
+ 
+structure
+ 
+is
+ 
+used.
+ 
+It
+ 
+supports
+ 
+two
+ 
+important
+ 
+operations:
+  
+Find:
+ 
+Determines
+ 
+which
+ 
+set
+ 
+a
+ 
+vertex
+ 
+belongs
+ 
+to.
+  
+Union:
+ 
+Merges
+ 
+two
+ 
+sets
+ 
+into
+ 
+one.
+ 
+This
+ 
+helps
+ 
+in
+ 
+detecting
+ 
+cycles
+ 
+efficiently
+ 
+during
+ 
+the
+ 
+algorithm
+ 
+execution.
+ 
+ 
+Kruskal’s  Algorithm  is  based  on  the  cut  property,  which  states  that  for  any  partition  of  the  
+graph,
+ 
+the
+ 
+minimum
+ 
+weight
+ 
+edge
+ 
+connecting
+ 
+the
+ 
+two
+ 
+partitions
+ 
+must
+ 
+be
+ 
+included
+ 
+in
+ 
+the
+ 
+MST.
+ 
+This
+ 
+ensures
+ 
+that
+ 
+the
+ 
+algorithm
+ 
+always
+ 
+selects
+ 
+safe
+ 
+edges
+ 
+that
+ 
+lead
+ 
+to
+ 
+an
+ 
+optimal
+ 
+solution.
+ 
+In
+ 
+practical
+ 
+applications,
+ 
+Minimum
+ 
+Spanning
+ 
+Trees
+ 
+are
+ 
+widely
+ 
+used
+ 
+in
+ 
+designing
+ 
+cost-efficient
+ 
+networks
+ 
+such
+ 
+as
+ 
+computer
+ 
+networks,
+ 
+telephone
+ 
+lines,
+ 
+electrical
+ 
+grids,
+ 
+and
+ 
+transportation
+ 
+systems.
+ 
+They
+ 
+are
+ 
+also
+ 
+used
+ 
+in
+ 
+clustering
+ 
+techniques
+ 
+in
+ 
+data
+ 
+mining
+ 
+and
+ 
+image
+ 
+processing.
+ 
+Thus,
+ 
+Kruskal’s
+ 
+Algorithm
+ 
+provides
+ 
+a
+ 
+systematic
+ 
+and
+ 
+efficient
+ 
+way
+ 
+to
+ 
+construct
+ 
+a
+ 
+Minimum
+ 
+Spanning
+ 
+Tree
+ 
+by
+ 
+selecting
+ 
+edges
+ 
+in
+ 
+increasing
+ 
+order
+ 
+of
+ 
+weight
+ 
+while
+ 
+ensuring
+ 
+that
+ 
+no
+ 
+cycles
+ 
+are
+ 
+formed
+ 
+and
+ 
+all
+ 
+vertices
+ 
+remain
+ 
+connected.
+ 
+ 
+ 
+ 
+ 
+Malcolm  Alfonso                                24B-CO-032                                      
+--- PAGE 2 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   Code:   
+import  networkx  as  nx  
+import  matplotlib.pyplot  as  plt  
+def  mst_from_image():  
+    edges  =  [  
+        ('A',  'B',  4),  
+        ('A',  'D',  5),  
+        ('A',  'C',  6),  
+        ('B',  'C',  1),  
+        ('C',  'D',  2),  
+        ('B',  'E',  7),  
+        ('D',  'F',  5),  
+        ('C',  'E',  5),  
+        ('C',  'F',  4),  
+        ('E',  'F',  1),  
+        ('E',  'G',  6),  
+        ('F',  'G',  8)  
+    ]  
+    G  =  nx.Graph()  
+    G.add_weighted_edges_from(edges)  
+    mst  =  nx.minimum_spanning_tree(G,  algorithm='kruskal')  
+    mst_edges  =  list(mst.edges(data=True))  
+    mst_edges  =  sorted(mst_edges,  key=lambda  x:  x[2]['weight'])  
+    pos  =  nx.spring_layout(G,  seed=42)  
+    steps  =  []  
+    current  =  []  
+    total  =  0  
+    for  u,  v,  data  in  mst_edges:  
+        w  =  data['weight']  
+Malcolm  Alfonso                                24B-CO-032                                      
+--- PAGE 3 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”           prev  =  total  
+        total  +=  w  
+        current.append((u,  v,  w))  
+        steps.append((u,  v,  w,  list(current),  prev,  total))  
+    fig,  axes  =  plt.subplots(2,  3,  figsize=(15,  8))  
+    for  i,  ax  in  enumerate(axes.flatten()):  
+        if  i  >=  len(steps):  
+            ax.axis('off')  
+            continue  
+        u,  v,  w,  curr,  prev,  total_now  =  steps[i]  
+        temp  =  nx.Graph()  
+        temp.add_weighted_edges_from(curr)  
+        nx.draw(temp,  pos,  with_labels=True,  ax=ax,  node_color='lightblue')  
+        labels  =  nx.get_edge_attributes(temp,  'weight')  
+        nx.draw_networkx_edge_labels(temp,  pos,  edge_labels=labels,  ax=ax)  
+        if  i  ==  0:  
+            sum_text  =  f"{w}"  
+        else:  
+            sum_text  =  f"{prev}  +  {w}  =  {total_now}"  
+        ax.set_title(f"Step  {i+1}:  ({u}-{v})  w={w}\nTotal:  {sum_text}")  
+        print(f"Step  {i+1}:  {sum_text}")  
+    plt.tight_layout()  
+    plt.show()  
+mst_from_image()  
+Output:   
+Malcolm  Alfonso                                24B-CO-032                                      
+--- PAGE 4 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   
+ 
+ 
+1)  Without  NetworkX  
+import  matplotlib.pyplot  as  plt  
+def  mst_image_using_components():  
+    edges  =  [  
+        ('A',  'B',  4),  
+        ('A',  'D',  5),  
+        ('A',  'C',  6),  
+        ('B',  'C',  1),  
+        ('C',  'D',  2),  
+        ('B',  'E',  7),  
+        ('D',  'F',  5),  
+        ('C',  'E',  5),  
+Malcolm  Alfonso                                24B-CO-032                                      
+
+--- PAGE 5 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”           ('C',  'F',  4),  
+        ('E',  'F',  1),  
+        ('E',  'G',  6),  
+        ('F',  'G',  8)  
+    ]  
+    edges  =  sorted(edges,  key=lambda  x:  x[2])  
+    pos  =  {  
+        'A':  (0,  2),  
+        'B':  (2,  2),  
+        'C':  (1,  1),  
+        'D':  (0,  0),  
+        'E':  (2,  0),  
+        'F':  (1,  -1),  
+        'G':  (1,  -2)  
+    }  
+    components  =  {}  
+    nodes  =  set()  
+    for  u,  v,  _  in  edges:  
+        nodes.add(u)  
+        nodes.add(v)  
+    for  n  in  nodes:  
+        components[n]  =  {n}  
+    mst_edges  =  []  
+    steps  =  []  
+    total  =  0  
+    for  u,  v,  w  in  edges:  
+        if  components[u]  !=  components[v]:  
+            prev  =  total  
+            total  +=  w  
+Malcolm  Alfonso                                24B-CO-032                                      
+--- PAGE 6 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”               mst_edges.append((u,  v,  w))  
+            steps.append((u,  v,  w,  list(mst_edges),  prev,  total))  
+            new_comp  =  components[u].union(components[v])  
+            for  node  in  new_comp:  
+                components[node]  =  new_comp  
+            if  len(mst_edges)  ==  len(nodes)  -  1:  
+                break  
+    fig,  axes  =  plt.subplots(2,  3,  figsize=(15,  8))  
+    for  i,  ax  in  enumerate(axes.flatten()):  
+        if  i  >=  len(steps):  
+            ax.axis('off')  
+            continue  
+        u,  v,  w,  current_edges,  prev,  total_now  =  steps[i]  
+        for  node,  (x,  y)  in  pos.items():  
+            ax.scatter(x,  y)  
+            ax.text(x,  y,  node,  ha='center',  va='center',  
+                    bbox=dict(facecolor='white',  edgecolor='black'))  
+        for  a,  b,  wt  in  current_edges:  
+            x1,  y1  =  pos[a]  
+            x2,  y2  =  pos[b]  
+            ax.plot([x1,  x2],  [y1,  y2])  
+            ax.text((x1+x2)/2,  (y1+y2)/2,  str(wt))  
+        if  i  ==  0:  
+            sum_text  =  f"{w}"  
+        else:  
+            sum_text  =  f"{prev}  +  {w}  =  {total_now}"  
+        ax.set_title(f"Step  {i+1}:  ({u}-{v})  w={w}\nTotal:  {sum_text}")  
+        ax.axis('off')  
+        print(f"Step  {i+1}:  {sum_text}")  
+Malcolm  Alfonso                                24B-CO-032                                      
+--- PAGE 7 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”       plt.tight_layout()  
+    plt.show()  
+mst_image_using_components()  
+ 
+Output:   
+ 
+ 
+ 
+ 
+ 
+Conclusion:  The  python  code  to  implement  finding  the  minimum  spanning  tree  for  a  given  
+graph
+ 
+using
+ 
+Kruskal's
+ 
+algorithm,
+ 
+ensuring
+ 
+all
+ 
+vertices
+ 
+are
+ 
+connected
+ 
+with
+ 
+the
+ 
+minimum
+ 
+possible
+ 
+total
+ 
+edge
+ 
+weight
+ 
+and
+ 
+without
+ 
+forming
+ 
+cycles
+ 
+was
+ 
+successfully
+ 
+implemented.
+ 
+Malcolm  Alfonso                                24B-CO-032                                      

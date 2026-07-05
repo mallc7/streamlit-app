@@ -1,0 +1,1045 @@
+--- PAGE 1 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   Experiment  No:  8                                                                                           Date:  30/  4  /  26  
+ 
+Aim:  To  implement  generation  of  closed  walks,  trails  and  path  in  a  connected  graph.  
+Theory:    
+A  graph  G  =  (V,  E)  consists  of  a  set  of  vertices  V  and  a  set  of  edges  E  connecting  pairs  of  
+vertices.
+ 
+A
+ 
+graph
+ 
+is
+ 
+said
+ 
+to
+ 
+be
+ 
+connected
+ 
+if
+ 
+there
+ 
+exists
+ 
+at
+ 
+least
+ 
+one
+ 
+path
+ 
+between
+ 
+every
+ 
+pair
+ 
+of
+ 
+vertices
+ 
+in
+ 
+the
+ 
+graph.
+ 
+Walks,
+ 
+trails,
+ 
+and
+ 
+paths
+ 
+are
+ 
+important
+ 
+concepts
+ 
+used
+ 
+to
+ 
+describe
+ 
+movement
+ 
+from
+ 
+one
+ 
+vertex
+ 
+to
+ 
+another
+ 
+in
+ 
+a
+ 
+graph.
+ 
+A  walk  is  an  alternating  sequence  of  vertices  and  edges  in  which  consecutive  vertices  are  
+connected
+ 
+by
+ 
+edges.
+ 
+In
+ 
+a
+ 
+walk,
+ 
+both
+ 
+vertices
+ 
+and
+ 
+edges
+ 
+may
+ 
+repeat.
+ 
+The
+ 
+length
+ 
+of
+ 
+a
+ 
+walk
+ 
+is
+ 
+equal
+ 
+to
+ 
+the
+ 
+number
+ 
+of
+ 
+edges
+ 
+used
+ 
+in
+ 
+the
+ 
+sequence.
+ 
+For
+ 
+example,
+ 
+A
+ 
+,B
+ 
+,
+ 
+C
+ 
+,
+ 
+B
+ 
+,
+ 
+A
+ 
+is
+ 
+a
+ 
+walk
+ 
+because
+ 
+vertices
+ 
+and
+ 
+edges
+ 
+are
+ 
+allowed
+ 
+to
+ 
+repeat.
+ 
+A  closed  walk  is  a  walk  that  starts  and  ends  at  the  same  vertex.  In  a  closed  walk,  repetition  of  
+vertices
+ 
+and
+ 
+edges
+ 
+is
+ 
+allowed,
+ 
+but
+ 
+the
+ 
+first
+ 
+and
+ 
+last
+ 
+vertices
+ 
+must
+ 
+be
+ 
+identical.
+ 
+For
+ 
+example,
+ 
+A
+ 
+,
+ 
+B
+ 
+,
+ 
+C
+ 
+,
+ 
+A
+ 
+is
+ 
+a
+ 
+closed
+ 
+walk.
+ 
+Similarly,
+ 
+A
+ 
+,
+ 
+B
+ 
+,
+ 
+A
+ 
+,
+ 
+B
+ 
+,A
+ 
+is
+ 
+also
+ 
+a
+ 
+closed
+ 
+walk
+ 
+because
+ 
+it
+ 
+begins
+ 
+and
+ 
+ends
+ 
+at
+ 
+vertex
+ 
+A.
+ 
+A  trail  is  a  type  of  walk  in  which  no  edge  is  repeated.  However,  vertices  may  still  repeat  in  a  
+trail.
+ 
+For
+ 
+example,
+ 
+A
+ 
+,
+ 
+B
+ 
+,
+ 
+C
+ 
+,
+ 
+D
+ 
+is
+ 
+a
+ 
+trail
+ 
+if
+ 
+all
+ 
+edges
+ 
+are
+ 
+distinct.
+ 
+Likewise,
+ 
+A
+ 
+,
+ 
+B
+ 
+,
+ 
+C
+ 
+,A
+ 
+can
+ 
+also
+ 
+be
+ 
+a
+ 
+trail
+ 
+provided
+ 
+no
+ 
+edge
+ 
+is
+ 
+traversed
+ 
+more
+ 
+than
+ 
+once.
+ 
+A  closed  trail  is  a  trail  that  starts  and  ends  at  the  same  vertex.  In  this  case,  edges  are  not  
+repeated,
+ 
+and
+ 
+the
+ 
+first
+ 
+and
+ 
+last
+ 
+vertices
+ 
+are
+ 
+the
+ 
+same.
+ 
+For
+ 
+example,
+ 
+A
+ 
+,
+ 
+B
+ 
+,
+ 
+C
+ 
+,
+ 
+D
+ 
+,
+ 
+A
+ 
+is
+ 
+a
+ 
+closed
+ 
+trail.
+ 
+A
+ 
+special
+ 
+type
+ 
+of
+ 
+closed
+ 
+trail
+ 
+that
+ 
+uses
+ 
+every
+ 
+edge
+ 
+of
+ 
+a
+ 
+graph
+ 
+exactly
+ 
+once
+ 
+is
+ 
+known
+ 
+as
+ 
+an
+ 
+Euler
+ 
+Circuit
+ 
+or
+ 
+Eulerian
+ 
+Cycle.
+ 
+A  path  is  a  walk  in  which  no  vertex  is  repeated.  Since  vertices  are  not  repeated,  edges  also  
+cannot
+ 
+repeat.
+ 
+A
+ 
+path
+ 
+represents
+ 
+a
+ 
+route
+ 
+through
+ 
+a
+ 
+graph
+ 
+without
+ 
+revisiting
+ 
+any
+ 
+vertex.
+ 
+For
+ 
+example,
+ 
+A
+ 
+,
+ 
+B
+ 
+,
+ 
+C
+ 
+,
+ 
+D
+ 
+is
+ 
+a
+ 
+path.
+ 
+However,
+ 
+A
+ 
+,
+ 
+B
+ 
+,
+ 
+C
+ 
+,
+ 
+B
+ 
+is
+ 
+not
+ 
+a
+ 
+path
+ 
+because
+ 
+vertex
+ 
+B
+ 
+appears
+ 
+more
+ 
+than
+ 
+once.
+ 
+A  closed  path  is  called  a  cycle.  A  cycle  is  a  path  that  starts  and  ends  at  the  same  vertex,  while  
+no
+ 
+other
+ 
+vertex
+ 
+is
+ 
+repeated.
+ 
+In
+ 
+a
+ 
+cycle,
+ 
+edges
+ 
+are
+ 
+also
+ 
+not
+ 
+repeated.
+ 
+For
+ 
+example,
+ 
+A
+ 
+,
+ 
+B
+ 
+,
+ 
+C
+ 
+,
+ 
+D
+ 
+,
+ 
+A
+ 
+is
+ 
+a
+ 
+cycle
+ 
+because
+ 
+the
+ 
+starting
+ 
+and
+ 
+ending
+ 
+vertex
+ 
+is
+ 
+the
+ 
+same
+ 
+and
+ 
+no
+ 
+intermediate
+ 
+vertex
+ 
+repeats.
+ 
+There  is  a  close  relationship  among  walks,  trails,  and  paths.  Every  path  is  a  trail  because  no  
+edge
+ 
+repeats
+ 
+in
+ 
+a
+ 
+path.
+ 
+Similarly,
+ 
+every
+ 
+trail
+ 
+is
+ 
+a
+ 
+walk
+ 
+because
+ 
+it
+ 
+satisfies
+ 
+the
+ 
+conditions
+ 
+of
+ 
+a
+ 
+walk.
+ 
+Therefore,
+ 
+Path
+ 
+⊆
+ 
+Trail
+ 
+⊆
+ 
+Walk.
+ 
+However,
+ 
+the
+ 
+converse
+ 
+is
+ 
+not
+ 
+always
+ 
+true.
+ 
+Malcolm  Alfonso                                24B-CO-032                                      
+--- PAGE 2 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   nodes():  The  nodes()  function  returns  all  vertices  present  in  the  graph.  In  the  program,  it  is  
+used
+ 
+inside
+ 
+the
+ 
+get_circular_pos()
+ 
+function:
+ 
+neighbors():  The  neighbors()  function  returns  all  adjacent  vertices  connected  to  a  given  
+vertex.
+ 
+nx.is_eulerian():  The  nx.is_eulerian()  function  checks  whether  a  graph  contains  an  Eulerian  
+Circuit.
+ 
+A
+ 
+graph
+ 
+is
+ 
+Eulerian
+ 
+if
+ 
+the
+ 
+graph
+ 
+is
+ 
+connected
+ 
+and
+ 
+every
+ 
+vertex
+ 
+has
+ 
+even
+ 
+degree.
+ 
+nx.eulerian_circuit():  The  nx.eulerian_circuit()  function  generates  the  Eulerian  Circuit  of  a  
+graph.
+ 
+nx.has_eulerian_path():  The  nx.has_eulerian_path()  function  checks  whether  a  graph  contains  
+an
+ 
+Euler
+ 
+Path.
+ 
+A
+ 
+graph
+ 
+has
+ 
+an
+ 
+Euler
+ 
+path
+ 
+if
+ 
+exactly
+ 
+zero
+ 
+or
+ 
+two
+ 
+vertices
+ 
+have
+ 
+odd
+ 
+degree
+ 
+and
+ 
+the
+ 
+graph
+ 
+is
+ 
+connected
+ 
+nx.eulerian_path():  The  nx.eulerian_path()  function  generates  an  Euler  Path  in  the  graph.  
+Code:   
+1)  using  networkx:  
+import  networkx  as  nx  
+import  matplotlib.pyplot  as  plt  
+import  random  
+import  math  
+G_a  =  nx.Graph()  
+edges_a  =  [  
+    (1,2),  (1,6),  (1,5),  
+    (2,6),  (2,4),  
+    (3,4),  (3,6),  
+    (4,5),  (4,6),  
+    (5,6)  
+]  
+G_a.add_edges_from(edges_a)  
+ 
+G_b  =  nx.Graph()  
+edges_b  =  [  
+Malcolm  Alfonso                                24B-CO-032                                      
+--- PAGE 3 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”       (1,2),  (1,4),  
+    (2,3),  (2,6),  (2,5),  
+    (3,4),  
+    (4,5),  (4,6)  
+]  
+G_b.add_edges_from(edges_b)  
+def  get_circular_pos(G):  
+    nodes  =  sorted(G.nodes())  
+    n  =  len(nodes)  
+    pos  =  {}  
+    for  i,  node  in  enumerate(nodes):  
+        angle  =  2  *  math.pi  *  i  /  n  +  math.pi  /  2  
+        pos[node]  =  (math.cos(angle),  -math.sin(angle))  
+    return  pos  
+def  draw_both_graphs(G1,  G2):  
+    pos1  =  get_circular_pos(G1)  
+    pos2  =  get_circular_pos(G2)  
+    plt.figure(figsize=(10,  5))  
+ 
+    plt.subplot(1,  2,  1)  
+    nx.draw(G1,  pos1,  with_labels=True,  node_color='lightblue',  node_size=700)  
+    plt.title("Graph  (a)")  
+    plt.axis('equal')  
+    plt.subplot(1,  2,  2)  
+    nx.draw(G2,  pos2,  with_labels=True,  node_color='lightgreen',  node_size=700)  
+    plt.title("Graph  (b)")  
+    plt.axis('equal')  
+    plt.show()  
+def  closed_walk(G,  start,  length=6):  
+Malcolm  Alfonso                                24B-CO-032                                      
+--- PAGE 4 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”       walk  =  [start]  
+    current  =  start  
+    for  _  in  range(length):  
+        neighbors  =  list(G.neighbors(current))  
+        current  =  random.choice(neighbors)  
+        walk.append(current)  
+    if  walk[-1]  !=  start:  
+        walk.append(start)  
+    return  walk  
+def  trail(G,  start):  
+    visited_edges  =  set()  
+    path  =  [start]  
+ 
+    def  dfs(u):  
+        for  v  in  G.neighbors(u):  
+            edge  =  tuple(sorted((u,  v)))  
+            if  edge  not  in  visited_edges:  
+                visited_edges.add(edge)  
+                path.append(v)  
+                dfs(v)  
+    dfs(start)  
+    return  path  
+def  simple_path(G,  start):  
+    visited  =  set()  
+    result  =  []  
+    def  dfs(v):  
+        visited.add(v)  
+        result.append(v)  
+        for  neighbor  in  G.neighbors(v):  
+Malcolm  Alfonso                                24B-CO-032                                      
+--- PAGE 5 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”               if  neighbor  not  in  visited:  
+                dfs(neighbor)  
+    dfs(start)  
+    return  result  
+def  check_euler(G,  name):  
+    print(f"\n{name}:")  
+ 
+    if  nx.is_eulerian(G):  
+        print("Eulerian  Circuit  exists:")  
+        print(list(nx.eulerian_circuit(G)))  
+    elif  nx.has_eulerian_path(G):  
+        print("Euler  Path  exists:")  
+        print(list(nx.eulerian_path(G)))  
+    else:  
+        print("No  Euler  Path  or  Circuit")  
+if  __name__  ==  "__main__":  
+    draw_both_graphs(G_a,  G_b)  
+    print("Closed  Walk  (a):",  closed_walk(G_a,  1))  
+    print("Closed  Walk  (b):",  closed_walk(G_b,  1))  
+    print("Trail  (a):",  trail(G_a,  1))  
+    print("Trail  (b):",  trail(G_b,  1))  
+    print("Path  (a):",  simple_path(G_a,  1))  
+    print("Path  (b):",  simple_path(G_b,  1))  
+    check_euler(G_a,  "Graph  (a)")  
+    check_euler(G_b,  "Graph  (b)")  
+Output:   
+Malcolm  Alfonso                                24B-CO-032                                      
+--- PAGE 6 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   
+ 
+2)  Without  NetworkX  
+import  networkx  as  nx  
+import  matplotlib.pyplot  as  plt  
+import  random  
+import  math  
+G_a  =  nx.Graph()  
+edges_a  =  [  
+    (1,2),  (1,6),  (1,5),  
+    (2,6),  (2,4),  
+    (3,4),  (3,6),  
+    (4,5),  (4,6),  
+Malcolm  Alfonso                                24B-CO-032                                      
+
+--- PAGE 7 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”       (5,6)  
+]  
+G_a.add_edges_from(edges_a)  
+G_b  =  nx.Graph()  
+edges_b  =  [  
+    (1,2),  (1,4),  
+    (2,3),  (2,6),  (2,5),  
+    (3,4),  
+    (4,5),  (4,6)  
+]  
+G_b.add_edges_from(edges_b)  
+def  get_adj_list(G):  
+    adj  =  {}  
+    for  node  in  G.nodes():  
+        adj[node]  =  list(G.neighbors(node))  
+    return  adj  
+def  get_circular_pos(G):  
+    nodes  =  sorted(G.nodes())  
+    n  =  len(nodes)  
+    pos  =  {}  
+    for  i,  node  in  enumerate(nodes):  
+        angle  =  2  *  math.pi  *  i  /  n  +  math.pi  /  2  
+        pos[node]  =  (math.cos(angle),  -math.sin(angle))  
+    return  pos  
+def  draw_both_graphs(G1,  G2):  
+    pos1  =  get_circular_pos(G1)  
+    pos2  =  get_circular_pos(G2)  
+    plt.figure(figsize=(10,  5))  
+    plt.subplot(1,  2,  1)  
+Malcolm  Alfonso                                24B-CO-032                                      
+--- PAGE 8 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”       nx.draw(G1,  pos1,  with_labels=True,  node_color='lightblue',  node_size=700)  
+    plt.title("Graph  (a)")  
+    plt.axis('equal')  
+    plt.subplot(1,  2,  2)  
+    nx.draw(G2,  pos2,  with_labels=True,  node_color='lightgreen',  node_size=700)  
+    plt.title("Graph  (b)")  
+    plt.axis('equal')  
+    plt.show()  
+def  closed_walk(adj,  start,  length=6):  
+    walk  =  [start]  
+    current  =  start  
+ 
+    for  _  in  range(length):  
+        current  =  random.choice(adj[current])  
+        walk.append(current)  
+    if  walk[-1]  !=  start:  
+        walk.append(start)  
+    return  walk  
+def  trail(adj,  start):  
+    visited_edges  =  set()  
+    path  =  [start]  
+    def  dfs(u):  
+        for  v  in  adj[u]:  
+            edge  =  tuple(sorted((u,  v)))  
+            if  edge  not  in  visited_edges:  
+                visited_edges.add(edge)  
+                path.append(v)  
+                dfs(v)  
+    dfs(start)  
+Malcolm  Alfonso                                24B-CO-032                                      
+--- PAGE 9 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”       return  path  
+def  simple_path(adj,  start):  
+    visited  =  set()  
+    result  =  []  
+    def  dfs(v):  
+        visited.add(v)  
+        result.append(v)  
+        for  neighbor  in  adj[v]:  
+            if  neighbor  not  in  visited:  
+                dfs(neighbor)  
+    dfs(start)  
+    return  result  
+def  check_euler(adj,  name):  
+    print(f"\n{name}:")  
+    odd  =  [v  for  v  in  adj  if  len(adj[v])  %  2  !=  0]  
+    if  len(odd)  ==  0:  
+        print("Eulerian  Circuit  exists")  
+    elif  len(odd)  ==  2:  
+        print("Euler  Path  exists")  
+    else:  
+        print("No  Euler  Path  or  Circuit")  
+if  __name__  ==  "__main__":  
+    draw_both_graphs(G_a,  G_b)  
+    adj_a  =  get_adj_list(G_a)  
+    adj_b  =  get_adj_list(G_b)  
+    print("Closed  Walk  (a):",  closed_walk(adj_a,  1))  
+    print("Closed  Walk  (b):",  closed_walk(adj_b,  1))  
+    print("Trail  (a):",  trail(adj_a,  1))  
+    print("Trail  (b):",  trail(adj_b,  1))  
+Malcolm  Alfonso                                24B-CO-032                                      
+--- PAGE 10 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”       print("Path  (a):",  simple_path(adj_a,  1))  
+    print("Path  (b):",  simple_path(adj_b,  1))  
+    check_euler(adj_a,  "Graph  (a)")  
+    check_euler(adj_b,  "Graph  (b)")  
+Output:   
+ 
+ 
+ 
+ 
+ 
+ 
+Conclusion:  The  python  code  to  implement  generation  of  closed  walks,  trails  and  path  in  a  
+connected
+ 
+graph
+ 
+were
+ 
+successfully
+ 
+implemented.
+ 
+Malcolm  Alfonso                                24B-CO-032                                      

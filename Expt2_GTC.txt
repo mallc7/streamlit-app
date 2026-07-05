@@ -1,0 +1,1304 @@
+--- PAGE 1 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   Experiment  No:  2                                                                                           Date:  5/  2  /  26  
+ 
+Aim:  To  implement  graph  isomorphism  verification  in  order  to  compare  structural  
+equivalence
+ 
+of
+ 
+the
+ 
+2
+ 
+graphs.
+ 
+ 
+Theory:  Two  graphs  G  and  H  are  identical  (written  G  =  H)  if  V(G)=V(H),  E(G)  =  E(H),  and  
+ψ
+₍
+G
+₎
+=
+ 
+ψ
+₍
+H
+₎
+.
+ 
+If
+ 
+two
+ 
+graphs
+ 
+are
+ 
+identical
+ 
+then
+ 
+they
+ 
+can
+ 
+clearly
+ 
+be
+ 
+represented
+ 
+by
+ 
+identical
+ 
+diagrams.
+ 
+However,
+ 
+it
+ 
+is
+ 
+also
+ 
+possible
+ 
+for
+ 
+graphs
+ 
+that
+ 
+are
+ 
+not
+ 
+identical
+ 
+to
+ 
+have
+ 
+essentially
+ 
+the
+ 
+same
+ 
+diagram.
+ 
+Theses
+ 
+graphs
+ 
+are
+ 
+not
+ 
+identical,
+ 
+but
+ 
+isomorphic.
+ 
+In
+ 
+general,
+ 
+two
+ 
+graphs
+ 
+G
+ 
+and
+ 
+H
+ 
+are
+ 
+said
+ 
+to
+ 
+be
+ 
+isomorphic
+ 
+(written
+ 
+G
+ 
+≅
+ 
+H)
+ 
+if
+ 
+there
+ 
+are
+ 
+bijections
+ 
+θ
+ 
+:
+ 
+V(G)
+⟶
+V(H)
+ 
+and
+ 
+ϕ:
+E(G)
+⟶
+ 
+E(H)
+ 
+such
+ 
+that
+ 
+ψ
+₍
+G
+₎
+(e)
+ 
+=
+ 
+uv
+ 
+if
+ 
+and
+ 
+only
+ 
+if
+ 
+ψ
+₍
+H
+₎
+(
+ϕ(
+e))
+ 
+=
+ 
+θ(
+u)
+ 
+θ(
+v);
+ 
+such
+ 
+a
+ 
+pair
+ 
+(θ,
+ 
+ϕ)
+ 
+of
+ 
+mappings
+ 
+is
+ 
+called
+ 
+an
+ 
+isomorphism
+ 
+between
+ 
+G
+ 
+and
+ 
+H.
+ 
+To  show  that  two  graphs  are  isomorphic,  one  must  indicate  an  isomorph-isomorphism  
+between
+ 
+them.
+ 
+Let
+ 
+G=(V,E)
+ 
+and
+ 
+H=(V′,E′),
+ 
+where
+ 
+V={v1 ,v2 ,v3 ,v4 ,v5 },
+ 
+E={e1 ,e2 ,e3 ,e4 ,e5 ,e6 ,e7 ,e8 },
+ 
+V′={x,y,u,v,w},
+ 
+E′={a,b,c,d,e,f,g,h}.
+ 
+The
+ 
+pair
+ 
+of
+ 
+mappings
+ 
+(θ,
+ 
+ϕ),
+ 
+where
+ 
+θ:
+V→V′
+ 
+and
+ 
+ϕ:
+E→E′
+ 
+defined
+ 
+by
+ 
+θ( v ₁ )  =  y,  θ( v ₂ )  =  x,  θ( v ₃ )  =  u,  θ( v ₄ )  =  v,  θ( v ₅ )  =  w,  
+and,  
+ϕ( e ₁ )  =  h,  ϕ( e ₂ )  =  g,  ϕ( e ₃ )  =  b,  ϕ( e ₄ )  =  a,  ϕ( e ₅ )  =  e,  ϕ( e ₆ )  =  c,  ϕ( e ₇ )  =  d,  ϕ( e ₈ )  =  f  
+is  an  isomorphism  between  the  graphs  G  and  H  of;  G  and  H  clearly  have  the  same  structure,  
+and
+ 
+differ
+ 
+only
+ 
+in
+ 
+the
+ 
+names
+ 
+of
+ 
+vertices
+ 
+and
+ 
+edges.
+ 
+Mathematically,  isomorphism  qualifies  as  an  equivalence  relation,  so  it  obeys  reflexivity,  
+symmetry,
+ 
+and
+ 
+transitivity.
+ 
+Reflexivity
+ 
+means
+ 
+every
+ 
+graph
+ 
+is
+ 
+automatically
+ 
+isomorphic
+ 
+to
+ 
+itself
+ 
+via
+ 
+the
+ 
+identity
+ 
+mapping
+ 
+(sometimes
+ 
+called
+ 
+a
+ 
+trivial
+ 
+automorphism).
+ 
+Symmetry
+ 
+guarantees
+ 
+that
+ 
+if
+ 
+G
+₁
+ 
+maps
+ 
+to
+ 
+G
+₂
+,
+ 
+there
+ 
+must
+ 
+also
+ 
+be
+ 
+an
+ 
+inverse
+ 
+mapping
+ 
+from
+ 
+G
+₂
+ 
+back
+ 
+to
+ 
+G
+₁
+.
+ 
+Transitivity
+ 
+extends
+ 
+this
+ 
+logic:
+ 
+if
+ 
+G
+₁
+ 
+≅
+ 
+G
+₂
+ 
+and
+ 
+G
+₂
+ 
+≅
+ 
+G
+₃
+,
+ 
+then
+ 
+G
+₁
+ 
+must
+ 
+also
+ 
+be
+ 
+isomorphic
+ 
+to
+ 
+G
+₃
+.
+ 
+Together,
+ 
+these
+ 
+properties
+ 
+establish
+ 
+a
+ 
+logical
+ 
+foundation
+ 
+for
+ 
+algorithms
+ 
+designed
+ 
+to
+ 
+test
+ 
+structural
+ 
+equivalence
+ 
+between
+ 
+networks.
+ 
+To  check  whether  two  graphs  are  isomorphic  in  practice,  algorithms  compare  graph  
+invariants—features
+ 
+that
+ 
+do
+ 
+not
+ 
+change
+ 
+under
+ 
+any
+ 
+valid
+ 
+isomorphism.
+ 
+The
+ 
+simplest
+ 
+invariants
+ 
+are
+ 
+graph
+ 
+order
+ 
+(vertex
+ 
+count)
+ 
+and
+ 
+size
+ 
+(edge
+ 
+count);
+ 
+if
+ 
+these
+ 
+differ,
+ 
+isomorphism
+ 
+is
+ 
+impossible.
+ 
+A
+ 
+more
+ 
+detailed
+ 
+invariant
+ 
+is
+ 
+the
+ 
+degree
+ 
+sequence,
+ 
+which
+ 
+lists
+ 
+vertex
+ 
+degrees
+ 
+in
+ 
+sorted
+ 
+form
+ 
+and
+ 
+must
+ 
+match
+ 
+for
+ 
+both
+ 
+graphs.
+ 
+Still,
+ 
+matching
+ 
+degree
+ 
+sequences
+ 
+alone
+ 
+are
+ 
+insufficient,
+ 
+since
+ 
+topology
+ 
+depends
+ 
+on
+ 
+how
+ 
+those
+ 
+degrees
+ 
+are
+ 
+arranged—specifically
+ 
+which
+ 
+vertices
+ 
+connect
+ 
+to
+ 
+which.A
+ 
+deeper
+ 
+structural
+ 
+check
+ 
+uses
+ 
+the
+ 
+cycle
+ 
+basis,
+ 
+a
+ 
+set
+ 
+of
+ 
+fundamental
+ 
+cycles
+ 
+from
+ 
+which
+ 
+all
+ 
+other
+ 
+cycles
+ 
+in
+ 
+the
+ 
+graph
+ 
+can
+ 
+be
+ 
+constructed.
+ 
+Comparing
+ 
+cycle
+ 
+bases
+ 
+reveals
+ 
+whether
+ 
+loops
+ 
+are
+ 
+organized
+ 
+identically
+ 
+in
+ 
+two
+ 
+graphs,
+ 
+helping
+ 
+distinguish
+ 
+cases
+ 
+Malcolm  Alfonso                                24B-CO-032                                     page:  7  
+--- PAGE 2 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   where  simpler  invariants  match.  In  the  described  experiment,  this  is  combined  with  
+neighbor-degree
+ 
+analysis,
+ 
+which
+ 
+forms
+ 
+a
+ 
+local
+ 
+“signature”
+ 
+for
+ 
+each
+ 
+vertex
+ 
+by
+ 
+examining
+ 
+its
+ 
+degree
+ 
+together
+ 
+with
+ 
+the
+ 
+degrees
+ 
+of
+ 
+its
+ 
+adjacent
+ 
+vertices.
+ 
+This
+ 
+layered
+ 
+approach
+ 
+prevents
+ 
+false
+ 
+matches
+ 
+by
+ 
+verifying
+ 
+both
+ 
+global
+ 
+structure
+ 
+and
+ 
+local
+ 
+connectivity
+ 
+patterns.
+ 
+In  real  implementations,  graph  libraries  such  as  NetworkX  provide  tools  that  automate  these  
+comparisons.
+ 
+Functions
+ 
+like
+ 
+nx.cycle_basis(G)
+ 
+retrieve
+ 
+fundamental
+ 
+cycles,
+ 
+while
+ 
+G.neighbors(n)
+ 
+lets
+ 
+algorithms
+ 
+traverse
+ 
+adjacency
+ 
+relationships.
+ 
+Visualization
+ 
+tools,
+ 
+including
+ 
+Matplotlib
+ 
+and
+ 
+layout
+ 
+methods
+ 
+like
+ 
+nx.circular_layout(),
+ 
+demonstrate
+ 
+the
+ 
+classic
+ 
+isomorphism
+ 
+phenomenon:
+ 
+the
+ 
+same
+ 
+graph
+ 
+may
+ 
+appear
+ 
+as
+ 
+a
+ 
+neat
+ 
+pentagon
+ 
+in
+ 
+one
+ 
+drawing
+ 
+and
+ 
+a
+ 
+tangled
+ 
+star
+ 
+shape
+ 
+in
+ 
+another
+ 
+yet
+ 
+remain
+ 
+mathematically
+ 
+identical.
+ 
+Mastery
+ 
+of
+ 
+isomorphism
+ 
+concepts
+ 
+is
+ 
+therefore
+ 
+crucial
+ 
+in
+ 
+modern
+ 
+computing
+ 
+fields,
+ 
+from
+ 
+identifying
+ 
+chemical
+ 
+molecules
+ 
+to
+ 
+detecting
+ 
+patterns
+ 
+in
+ 
+social
+ 
+networks
+ 
+and
+ 
+eliminating
+ 
+duplicate
+ 
+structures
+ 
+in
+ 
+graph
+ 
+databases
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Malcolm  Alfonso                                24B-CO-032                                     page:  8  
+--- PAGE 3 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   Code:   
+1)  using  networkx:  
+import  networkx  as  nx  
+import  matplotlib.pyplot  as  plt  
+from  collections  import  defaultdict  
+import  itertools  
+import  math  
+ 
+def  Degree(G):  
+    list1  =  []  
+    for  node  in  G.nodes():  
+        list1.append(G.degree(node))  
+    list1.sort()  
+    return  list1  
+ 
+def  cycles(G):  
+    cycles  =  nx.cycle_basis(G)  
+    sortBySize  =  defaultdict(int)  
+ 
+    for  cycle  in  cycles:  
+        sortBySize[len(cycle)]  +=  1  
+  
+    return  sortBySize  
+ 
+def  checkIsomorphism(G1,  G2):  
+    if  (G1.number_of_nodes()  ==  G2.number_of_nodes())  and  (G1.number_of_edges()  
+==
+ 
+G2.number_of_edges()):
+ 
+        if  Degree(G1)  ==  Degree(G2):  
+            if  cycles(G1)  ==  cycles(G2):  
+Malcolm  Alfonso                                24B-CO-032                                     page:  9  
+--- PAGE 4 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”                   return  True  
+    return  False  
+ 
+def  show_bijection(G1,  G2):  
+    if  G1.number_of_nodes()  !=  G2.number_of_nodes():  
+        return  None  
+ 
+    nodes1  =  list(G1.nodes())  
+    nodes2  =  list(G2.nodes())  
+ 
+    for  perm  in  itertools.permutations(nodes2):  
+        mapping  =  dict(zip(nodes1,  perm))  
+ 
+        valid  =  True  
+        for  u,  v  in  G1.edges():  
+            if  not  G2.has_edge(mapping[u],  mapping[v]):  
+                valid  =  False  
+                break  
+ 
+        if  valid:  
+            return  mapping  
+ 
+    return  None  
+ 
+plt.rcParams['font.family']  =  'DejaVu  Sans'  
+ 
+plt.figure(figsize=(10,  8))  
+ 
+G3_a  =  nx.Graph()  
+Malcolm  Alfonso                                24B-CO-032                                     page:  10  
+--- PAGE 5 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   G3_a.add_edges_from([  
+    ('a','b'),  ('b','c'),  ('c','d'),  ('d','a'),  
+    ('a','e'),  ('b','f'),  ('c','g'),  ('d','h'),  
+    ('e','f'),  ('f','g'),  ('g','h'),  ('h','e')  
+])  
+ 
+G3_b  =  nx.Graph()  
+G3_b.add_edges_from([  
+    ('v','y'),  ('v','x'),  ('v','w'),  
+    ('u','y'),  ('u','x'),  ('u','w'),  
+    ('t','z'),  ('t','y'),  ('t','w'),  
+    ('s','z'),  ('s','y'),  ('s','x'),  
+    ('z','v')  
+])  
+ 
+G3_c  =  nx.Graph()  
+ 
+outer_nodes  =  ['θ','α','β','γ','δ','ε','ζ','η']  
+ 
+for  i  in  range(len(outer_nodes)):  
+    G3_c.add_edge(outer_nodes[i],  outer_nodes[(i+1)  %  len(outer_nodes)])  
+ 
+print("\n---  Isomorphism  Results  ---")  
+ 
+pairs  =  [  
+    ("A",  G3_a,  "B",  G3_b),  
+    ("A",  G3_a,  "C",  G3_c),  
+    ("B",  G3_b,  "C",  G3_c)  
+]  
+Malcolm  Alfonso                                24B-CO-032                                     page:  11  
+--- PAGE 6 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”    
+for  name1,  G1,  name2,  G2  in  pairs:  
+    if  checkIsomorphism(G1,  G2):  
+        print(f"Graph  {name1}  and  Graph  {name2}  are  isomorphic")  
+        print("Bijection:",  show_bijection(G1,  G2))  
+    else:  
+        print(f"Graph  {name1}  and  Graph  {name2}  are  NOT  isomorphic")  
+ 
+plt.subplot(2,  2,  1)  
+pos3a  =  {  
+    'a':  (-2,  -2),  'b':  (2,  -2),  
+    'c':  (2,  2),  'd':  (-2,  2),  
+    'e':  (-1,  -1),  'f':  (1,  -1),  
+    'g':  (1,  1),  'h':  (-1,  1)  
+}  
+nx.draw(G3_a,  pos3a,  with_labels=True,  node_color='blue',  node_size=800)  
+plt.title("Graph  A")  
+ 
+plt.subplot(2,  2,  2)  
+pos3b  =  {  
+    's':  (0,  0),  'w':  (4,  0),  
+    't':  (0,  1),  'x':  (4,  1),  
+    'v':  (0,  2),  'y':  (4,  2),  
+    'u':  (0,  3),  'z':  (4,  3)  
+}  
+nx.draw(G3_b,  pos3b,  with_labels=True,  node_color='yellow',  node_size=800)  
+plt.title("Graph  B")  
+ 
+plt.subplot(2,  2,  3)  
+Malcolm  Alfonso                                24B-CO-032                                     page:  12  
+--- PAGE 7 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”    
+pos3c  =  {}  
+ 
+for  i,  node  in  enumerate(outer_nodes):  
+    angle  =  2  *  math.pi  *  i  /  len(outer_nodes)  
+    pos3c[node]  =  (2  *  math.cos(angle),  2  *  math.sin(angle))  
+ 
+nx.draw(G3_c,  pos3c,  with_labels=True,  node_color='green',  node_size=800)  
+plt.title("Graph  C  (Greek-labelled  C8)")  
+ 
+plt.tight_layout()  
+plt.show()  
+Output:   
+ 
+Malcolm  Alfonso                                24B-CO-032                                     page:  13  
+
+--- PAGE 8 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   
+ 
+ 
+2)  Without  NetworkX  
+import  matplotlib.pyplot  as  plt  
+import  itertools  
+import  math  
+from  collections  import  defaultdict  
+ 
+class  Graph:  
+    def  __init__(self):  
+        self.adj  =  defaultdict(set)  
+ 
+    def  add_edge(self,  u,  v):  
+        self.adj[u].add(v)  
+        self.adj[v].add(u)  
+ 
+    def  nodes(self):  
+        return  list(self.adj.keys())  
+ 
+    def  edges(self):  
+        seen  =  set()  
+        edge_list  =  []  
+        for  u  in  self.adj:  
+            for  v  in  self.adj[u]:  
+                if  (v,  u)  not  in  seen:  
+Malcolm  Alfonso                                24B-CO-032                                     page:  14  
+
+--- PAGE 9 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”                       edge_list.append((u,  v))  
+                    seen.add((u,  v))  
+        return  edge_list  
+ 
+    def  degree(self,  node):  
+        return  len(self.adj[node])  
+ 
+    def  has_edge(self,  u,  v):  
+        return  v  in  self.adj[u]  
+    def  number_of_nodes(self):  
+        return  len(self.adj)  
+    def  number_of_edges(self):  
+        return  len(self.edges())  
+def  Degree(G):  
+    d  =  [G.degree(n)  for  n  in  G.nodes()]  
+    return  sorted(d)  
+def  find_cycles(G):  
+    cycles  =  set()  
+ 
+    def  dfs(path,  start):  
+        current  =  path[-1]  
+        for  neighbor  in  G.adj[current]:  
+            if  neighbor  ==  start  and  len(path)  >  2:  
+                cycles.add(tuple(sorted(path)))  
+            elif  neighbor  not  in  path:  
+                dfs(path  +  [neighbor],  start)  
+    for  node  in  G.nodes():  
+        dfs([node],  node)  
+ 
+Malcolm  Alfonso                                24B-CO-032                                     page:  15  
+--- PAGE 10 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”       unique  =  set()  
+    for  c  in  cycles:  
+        unique.add(tuple(sorted(c)))  
+    return  unique  
+ 
+def  cycles(G):  
+    c  =  find_cycles(G)  
+    sortBySize  =  defaultdict(int)  
+    for  cycle  in  c:  
+        sortBySize[len(cycle)]  +=  1  
+    return  sortBySize  
+def  checkIsomorphism(G1,  G2):  
+    if  G1.number_of_nodes()  !=  G2.number_of_nodes():  
+        return  False  
+    if  G1.number_of_edges()  !=  G2.number_of_edges():  
+        return  False  
+    if  Degree(G1)  !=  Degree(G2):  
+        return  False  
+    if  cycles(G1)  !=  cycles(G2):  
+        return  False  
+    return  True  
+ 
+def  show_bijection(G1,  G2):  
+    nodes1  =  G1.nodes()  
+    nodes2  =  G2.nodes()  
+ 
+    for  perm  in  itertools.permutations(nodes2):  
+        mapping  =  dict(zip(nodes1,  perm))  
+        valid  =  True  
+Malcolm  Alfonso                                24B-CO-032                                     page:  16  
+--- PAGE 11 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”           for  u,  v  in  G1.edges():  
+            if  not  G2.has_edge(mapping[u],  mapping[v]):  
+                valid  =  False  
+                break  
+        if  valid:  
+            return  mapping  
+    return  None  
+ 
+def  draw_graph(G,  pos,  title,  color):  
+    for  u,  v  in  G.edges():  
+        x  =  [pos[u][0],  pos[v][0]]  
+        y  =  [pos[u][1],  pos[v][1]]  
+        plt.plot(x,  y,  color=color)  
+ 
+    for  node  in  G.nodes():  
+        x,  y  =  pos[node]  
+        plt.scatter(x,  y,  color='black',  s=400)  
+        plt.text(x,  y,  node,  fontsize=12,  ha='center',  va='center',  color='white')  
+ 
+    plt.title(title)  
+    plt.axis('off')  
+ 
+G3_a  =  Graph()  
+edges_a  =  [  
+    ('a','b'),  ('b','c'),  ('c','d'),  ('d','a'),  
+    ('a','e'),  ('b','f'),  ('c','g'),  ('d','h'),  
+    ('e','f'),  ('f','g'),  ('g','h'),  ('h','e')  
+]  
+for  u,v  in  edges_a:  
+Malcolm  Alfonso                                24B-CO-032                                     page:  17  
+--- PAGE 12 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”       G3_a.add_edge(u,v)  
+ 
+G3_b  =  Graph()  
+edges_b  =  [  
+    ('v','y'),  ('v','x'),  ('v','w'),  
+    ('u','y'),  ('u','x'),  ('u','w'),  
+    ('t','z'),  ('t','y'),  ('t','w'),  
+    ('s','z'),  ('s','y'),  ('s','x'),  
+    ('z','v')  
+]  
+for  u,v  in  edges_b:  
+    G3_b.add_edge(u,v)  
+G3_c  =  Graph()  
+outer_nodes  =  ['θ','α','β','γ','δ','ε','ζ','η']  
+ 
+for  i  in  range(len(outer_nodes)):  
+    G3_c.add_edge(outer_nodes[i],  outer_nodes[(i+1)  %  len(outer_nodes)])  
+ 
+print("\n---  Isomorphism  Results  ---")  
+ 
+pairs  =  [  
+    ("A",  G3_a,  "B",  G3_b),  
+    ("A",  G3_a,  "C",  G3_c),  
+    ("B",  G3_b,  "C",  G3_c)  
+]  
+for  name1,  G1,  name2,  G2  in  pairs:  
+    if  checkIsomorphism(G1,  G2):  
+        print(f"Graph  {name1}  and  Graph  {name2}  are  isomorphic")  
+        print("Bijection:",  show_bijection(G1,  G2))  
+Malcolm  Alfonso                                24B-CO-032                                     page:  18  
+--- PAGE 13 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”       else:  
+        print(f"Graph  {name1}  and  Graph  {name2}  are  NOT  isomorphic")  
+ 
+plt.figure(figsize=(10,8))  
+ 
+plt.subplot(2,2,1)  
+pos_a  =  {  
+    'a':  (-2,  -2),  'b':  (2,  -2),  
+    'c':  (2,  2),  'd':  (-2,  2),  
+    'e':  (-1,  -1),  'f':  (1,  -1),  
+    'g':  (1,  1),  'h':  (-1,  1)  
+}  
+draw_graph(G3_a,  pos_a,  "Graph  A",  'blue')  
+ 
+plt.subplot(2,2,2)  
+pos_b  =  {  
+    's':  (0,  0),  'w':  (4,  0),  
+    't':  (0,  1),  'x':  (4,  1),  
+    'v':  (0,  2),  'y':  (4,  2),  
+    'u':  (0,  3),  'z':  (4,  3)  
+}  
+draw_graph(G3_b,  pos_b,  "Graph  B",  'orange')  
+ 
+plt.subplot(2,2,3)  
+pos_c  =  {}  
+for  i,  node  in  enumerate(outer_nodes):  
+    angle  =  2  *  math.pi  *  i  /  len(outer_nodes)  
+    pos_c[node]  =  (2  *  math.cos(angle),  2  *  math.sin(angle))  
+ 
+Malcolm  Alfonso                                24B-CO-032                                     page:  19  
+--- PAGE 14 ---
+GOA  COLLEGE  OF  ENGINEERING  “Bhausaheb  Bandodkar  Technical  Education  Complex”   draw_graph(G3_c,  pos_c,  "Graph  C",  'green')  
+ 
+plt.tight_layout()  
+plt.show()  
+Output:   
+ 
+ 
+ 
+ 
+Conclusion:   The  code  to   implement  graph  isomorphism  verification  in  order  to  compare  
+structural
+ 
+equivalence
+ 
+of
+   
+graphs
+ 
+with
+ 
+and
+ 
+without
+ 
+networkX
+ 
+was
+ 
+successfully
+ 
+implemented.
+ 
+Malcolm  Alfonso                                24B-CO-032                                     page:  20  
